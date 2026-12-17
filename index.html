@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1932">
+<title>眠屿 S1 白噪音助眠机 | SOMIA 眠屿</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:#162037;background:#06080b;scroll-behavior:smooth;--mist:#c7d9ff}
+body,h1,h2,p,figure,dl,dd{margin:0}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer;background:none;padding:0;border:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid #97b8ff;outline-offset:5px}
+svg{display:block;width:1.4em;height:1.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.defs{width:0;height:0;position:absolute;overflow:hidden}
+.wrap{width:min(84%,1260px);margin-inline:auto}
+.flex,.brand,.nav,.actions,.circle,.buy,.listen,.track,.titlebar{display:flex;align-items:center}
+.top{position:absolute;width:100%;z-index:4;color:white;border-bottom:1px solid #ffffff26}
+.top .wrap{height:80px;justify-content:space-between;width:min(88%,1380px)}
+.brand{gap:10px;font-size:23px;font-weight:600;white-space:nowrap}
+.brand svg{width:40px;height:40px;stroke-width:2.25}
+.brand small{font:600 15px Arial,sans-serif;align-self:center;margin-top:3px}
+.nav{gap:48px;position:absolute;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap}
+.nav a{position:relative;color:#ebeffb;padding:10px 0}
+.nav a:after{content:"";position:absolute;height:2px;bottom:0;left:30%;right:30%;background:white;opacity:0;transition:.3s}
+.nav a:first-child:after,.nav a:hover:after{opacity:.9}
+.tools{display:flex;gap:20px}
+.bag,.menu{position:relative;display:grid;place-items:center;width:38px;height:40px;font-size:17px}
+.bag b{position:absolute;right:-3px;top:0;background:#cedfff;color:#10223e;border-radius:50%;width:17px;height:17px;font:11px/17px Arial}
+.menu{display:none}
+.hero{height:clamp(660px,83svh,930px);position:relative;isolation:isolate;color:white;overflow:hidden;background:#112342}
+#land,.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{z-index:-1;transition:opacity .6s}
+.hero .wrap{height:100%;position:relative;display:flex;align-items:center}
+.copy{position:relative;padding-top:25px;z-index:1}
+.kicker{font:500 13px Arial,sans-serif;display:flex;align-items:center;gap:12px;color:var(--mist)}
+.kicker svg{width:37px;height:24px}
+h1{margin:20px 0 24px;font-size:44px;line-height:1.26;font-weight:500}
+h1 strong{font-size:84px;line-height:1.16;font-weight:600;display:block;margin:0 0 9px}
+h1 strong span{font-family:Arial,sans-serif;font-weight:500}
+.tagline{color:#e4eaf7;font-size:18px;line-height:1.8}
+.actions{gap:30px;margin-top:44px}
+.buy{height:56px;padding:0 26px;border-radius:40px;gap:17px;font-size:16px;color:#101e38;background:#edf3ff;font-weight:600;justify-content:center;transition:background .25s,transform .25s}
+.buy:hover{background:#fff;transform:translateY(-2px)}
+.buy strong{font:600 21px Arial}
+.buy strong:after{content:"";height:16px;width:1px;background:#19274142;display:inline-block;margin:0 0 -1px 17px}
+.listen{gap:12px;font-size:15px}
+.circle{border:1px solid #ffffff89;border-radius:50%;width:44px;height:44px;justify-content:center;transition:background .25s}
+.circle:hover,.listen:hover .circle{background:#ffffff26}
+.circle svg{width:20px;height:20px}
+.listen svg,.track .circle svg{width:17px;height:17px;fill:currentColor;stroke-width:1.4}
+.playback svg+svg,.playing svg:first-child{display:none}
+.playing svg+svg{display:block}
+.device{position:absolute;height:auto;overflow:visible;stroke:none;fill:inherit}
+#unit{width:min(53%,81svh,735px);right:0;top:55%;transform:translateY(-50%);pointer-events:none}
+.herofoot{position:absolute;left:0;bottom:35px;width:100%;justify-content:space-between;font-size:13px;color:#e0e7f6}
+.down{gap:10px}
+.down svg{animation:drift 3s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(5px)}}
+.pager{gap:18px}
+.pager .circle{width:38px;height:38px}
+.count{font:14px Arial;gap:12px;font-variant-numeric:tabular-nums}
+.count i{width:56px;height:1px;background:#ffffff57;display:block}
+.count i:before{content:"";display:block;width:var(--p,33.33%);background:white;height:100%;transition:width .6s}
+.count span{opacity:.65}
+.features{background:#f3f6fb}
+.features .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:50px 0}
+.benefit{display:flex;align-items:center;justify-content:center;gap:19px;position:relative}
+.benefit+.benefit:before{content:"";position:absolute;left:0;width:1px;height:41px;background:#dbe1ed}
+.benefit svg{width:36px;height:36px;stroke-width:1.45;color:#44618d}
+.benefit b{font-weight:600;font-size:18px}
+.benefit p{font-size:13px;color:#64738b;margin-top:7px}
+.section{padding:115px 0}
+.grid{display:grid;grid-template-columns:43% 50%;justify-content:space-between}
+h2{font-size:38px;line-height:1.4;font-weight:600}
+.eyebrow{font:600 12px/1.6 Arial,sans-serif;color:#55709e;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+.desc{font-size:16px;line-height:2;margin-top:21px;color:#647187}
+.library{background:#fcfdff}
+.library .grid{align-items:center}
+.library h2{font-size:42px}
+.track{gap:18px;border-bottom:1px solid #dee4ee;width:100%;height:79px;text-align:left}
+.track:first-child{border-top:1px solid #dee4ee}
+.track>.symbol{color:#587299;font-size:18px}
+.track .circle{width:37px;height:37px;border-color:#aebed7;flex:none;color:#425d87}
+.track:hover .circle,.track.playing .circle{background:#425d87;color:white}
+.track b{font-size:16px;font-weight:500;min-width:66px}
+.waveform{display:flex;align-items:center;justify-content:space-between;height:42px;flex:1;gap:2px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+.waveform i{background:#acbad3;height:var(--h);width:2px;flex:none;border-radius:3px}
+.playing .waveform i,.echo .waveform i{animation:beat 1.4s var(--d) infinite ease-in-out alternate;background:#456291}
+@keyframes beat{0%{transform:scaleY(.36)}60%{transform:scaleY(1.1)}100%{transform:scaleY(.62)}}
+.specs{background:#142235;color:#ebf2ff;overflow:hidden;position:relative;isolation:isolate}
+.specs .grid{align-items:center;grid-template-columns:48% 45%}
+.visual{position:relative;aspect-ratio:1.27}
+.visual .device{width:115%;left:-10%;bottom:0;filter:brightness(.73) saturate(.57);transition:filter 3s}
+.visual:before{content:"";position:absolute;inset:70% 0 0;background:radial-gradient(ellipse,#080b12 0,transparent 70%)}
+.specs .eyebrow,.reviews .eyebrow{color:#94aacc}
+dl{margin-top:32px}
+dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #a4b5cf30;font-size:15px;min-height:57px}
+dt{color:#afbed5;flex:none}
+dd{text-align:right}
+.fault{transition:color 2s}
+.wrong .fault{color:#e2bfaf}
+.scar{opacity:0;transition:opacity 3.5s}
+.wrong .scar{opacity:1}
+.wrong .visual .device{filter:brightness(.55) saturate(.6)}
+.wrong .glitch{animation:flicker 7s infinite}
+@keyframes flicker{0%,76%,78%,79.5%,82%,100%{text-shadow:none;transform:none}77%,80%{text-shadow:-3px 0 #d3454590,3px 0 #4da6b9c2;transform:translateX(-2px) skew(-5deg)}}
+.reviews{background:linear-gradient(#0e1724,#080c12);color:#eef1fb}
+.narrow{max-width:900px}
+.titlebar{justify-content:space-between;margin-bottom:42px}
+.rating{font:32px Arial;gap:10px}
+.stars{font:15px Arial;color:#edcc9f}
+.comment{padding:34px 0;border-top:1px solid #afbad02c}
+.meta{display:flex;gap:13px;align-items:center;font-size:15px}
+.meta small{margin-left:auto;color:#9ca8bd;font-size:13px}
+.avatar{display:grid;place-items:center;background:#2e4257;width:37px;height:37px;border-radius:50%;color:#d9e3f3}
+.comment:nth-of-type(2) .avatar{background:#514645}
+.comment:nth-of-type(3) .avatar{background:#222734}
+.comment p,.reply{margin:13px 0 0 50px;line-height:1.95;font-size:16px;color:#ced5e3}
+.reply{border-left:2px solid #886f62;padding-left:18px;font-size:14px;color:#c9ab9b}
+.thread{opacity:.12;transition:opacity 2s}
+.thread.wrong{opacity:1}
+.thread .avatar{border:1px dashed #71717b;background:transparent}
+.thread .stars{color:#aab2bf}
+.ending{position:relative;text-align:center;color:#c3c8d1;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#05070a;padding:90px 0}
+.ending .wrap{position:relative;z-index:1}
+.ending .eyebrow{justify-content:center;color:#ac9993}
+.ending .eyebrow:before{background:#ce7c6c;width:6px;height:6px;border-radius:50%;box-shadow:0 0 15px #c4584a}
+.ending h2{font-size:32px;font-weight:400}
+.echo{width:min(100%,500px);margin:45px auto}
+.echo .waveform{height:55px}
+.echo .waveform i{background:#99a4ac}
+.echo .waveform+i{display:block;height:1px;background:#42464c}
+.echo .waveform:last-child{transform:scaleY(-1);opacity:.7}
+.echo .waveform:last-child i{background:#c48d7c;animation-duration:2.1s}
+.status{font:14px/2 "Microsoft Yahei",sans-serif;color:#9098a8;font-variant-numeric:tabular-nums}
+#disconnect{border:1px solid #88848a;border-radius:40px;padding:14px 27px;margin-top:29px;gap:10px;display:inline-flex;align-items:center;font-size:15px;transition:color .5s,border-color .5s}
+#disconnect:hover{color:#f2c3bb;border-color:#af7e78}
+#endingText{font:400 24px/2 "Noto Serif SC","Songti SC",serif;transition:opacity 2s;min-height:4em}
+.ended .echo .waveform:first-child i{height:1px;animation:none}
+.ended .echo .waveform:last-child{opacity:1}
+.reset{display:block;margin:48px auto 0;font-size:13px;color:#89898f;padding:8px}
+dialog{border:0;border-radius:8px;width:min(440px,92%);padding:30px;color:#19253c;background:#f7f9fd}
+dialog::backdrop{background:#040e21a6;backdrop-filter:blur(6px)}
+dialog h2{font-size:23px}
+dialog .titlebar{margin:0 0 25px}
+.close{padding:5px}
+.order{display:flex;align-items:center;gap:15px;padding:20px 0;border-block:1px solid #dce2eb}
+.order svg{width:100px;height:auto;stroke:none}
+.order p{font-size:13px;color:#65738a;margin-top:8px}
+.totals{justify-content:space-between;margin:25px 0}
+.quantity{gap:16px}
+.quantity button{padding:6px;border:1px solid #ccd3de;border-radius:50%}
+.quantity svg{width:15px;height:15px}
+dialog .buy{background:#1d304f;color:white;width:100%;height:48px;font-size:15px}
+dialog .buy:hover{background:#2e4770}
+#orderNote{font-size:14px;line-height:1.8;text-align:center;color:#616c82;margin-top:15px}
+</style>
+<style>
+@media(max-width:1100px){
+ .wrap{width:88%}.nav{gap:32px}.hero{min-height:610px;height:82svh;max-height:810px}
+ h1 strong{font-size:72px}h1{font-size:38px}.tagline{font-size:16px}.actions{gap:21px}
+ .benefit{gap:12px}.benefit b{font-size:16px}.benefit p{font-size:12px}.benefit svg{width:30px}
+ .features .wrap{padding:40px 0}.grid{grid-template-columns:45% 50%}.library h2{font-size:35px}
+}
+
+@media(max-width:880px){
+ .nav{gap:22px;font-size:13px}.brand{font-size:20px;gap:7px}.brand small{font-size:12px}.brand svg{width:33px}
+ h1 strong{font-size:60px}h1{font-size:34px}.buy{font-size:14px;height:48px;padding:0 18px;gap:12px}.buy strong{font-size:18px}.buy strong:after{margin-left:12px}
+ .listen{gap:8px;font-size:14px}.listen .circle{width:38px;height:38px}
+ .benefit{gap:9px}.benefit b{font-size:15px}.benefit p{font-size:11px}.benefit svg{width:26px}
+ .library h2,h2{font-size:30px}.track{gap:12px}.desc{font-size:15px}.section{padding:83px 0}
+}
+@media(max-width:740px){
+ .nav{display:none;top:64px;width:100%;background:#0d1d36f7;padding:12px 6% 20px;gap:0;font-size:14px}
+ .nav.open{display:grid}.nav a{padding:15px}.nav a:after{display:none}
+ .menu{display:grid}.tools{gap:6px;margin-right:-7px}.top .wrap{height:64px}
+ .hero{height:90svh;min-height:674px;max-height:930px}
+ .hero .wrap{justify-content:center;align-items:flex-start}
+ .copy{padding-top:clamp(97px,12svh,135px);text-align:center}
+ .kicker{justify-content:center;font-size:11px;gap:9px}.kicker svg{width:30px}
+ h1{font-size:27px;margin:10px 0 11px}h1 strong{font-size:52px;margin-bottom:6px}.tagline{font-size:15px}
+ .actions{justify-content:center;margin-top:22px;gap:24px}.buy{height:46px}
+ #unit{width:min(97%,50svh,480px);top:69%;right:50%;transform:translate(50%,-45%)}
+ .herofoot{bottom:20px;font-size:12px}.pager{gap:12px}.pager .circle{width:33px;height:33px}
+ .count{font-size:12px;gap:8px}.count i{width:33px}.down{gap:6px}
+ .features .wrap{width:94%;padding:30px 0;grid-template-columns:1fr 1fr;row-gap:29px}
+ .benefit{gap:12px}.benefit:nth-child(3):before{display:none}.benefit p{font-size:12px;margin-top:4px}.benefit svg{width:28px}.benefit div{width:112px}
+ .grid,.specs .grid{display:flex;flex-direction:column;align-items:stretch;gap:30px}
+ .library .grid{align-items:stretch}.section{padding:68px 0}.desc{margin-top:15px}.eyebrow{margin-bottom:12px}
+ .track{height:68px}.visual{width:min(86%,360px);margin:auto;aspect-ratio:1.42}.specs .grid{gap:25px}
+ dl{margin-top:20px}.titlebar{margin-bottom:22px}.rating{font-size:22px}.stars{font-size:12px}
+ .comment{padding:26px 0}.comment p,.reply{margin:14px 0 0;font-size:15px}.meta{gap:10px;font-size:14px}.meta small{font-size:12px}
+ .ending h2{font-size:27px}#endingText{font-size:20px}.order svg{width:73px}dialog{padding:23px}.order{font-size:14px}
+}
+@media(max-width:370px){
+ .benefit{gap:7px}.benefit b{font-size:14px}.benefit div{width:96px}.benefit p{font-size:11px}
+ .actions{gap:15px}.tagline{font-size:14px}.rating .stars{display:none}.order svg{width:60px}
+}
+@media(max-height:760px) and (max-width:740px){#unit{width:min(92%,335px);top:70%}.copy{padding-top:87px}h1 strong{font-size:46px}}
+@media(max-height:730px) and (max-width:740px){
+ .hero{min-height:500px;height:91svh}.copy{padding-top:74px}
+ h1 strong{font-size:40px;margin-bottom:2px}h1{font-size:24px;margin:5px 0}
+ .actions{margin-top:13px}.actions .buy{height:42px}
+ #unit{width:min(89%,44svh);top:72%}.herofoot{bottom:12px}
+ .features .wrap{padding:20px 0}
+}
+@media(max-height:625px) and (max-width:740px){.kicker{display:none}.copy{padding-top:72px}#unit{top:73%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="logo" stroke-linejoin="round">
+ <path d="M4 23A16.5 16.5 0 0 1 30 6Q17 6 18 17T35 26A16.5 16.5 0 0 1 6 29"/>
+ <path d="M2 26q7-8 18-3t17 0M7 30q5-5 13-2t12 1"/>
+</g>
+<path id="sound" d="M2 12v1m5-6v11m5-15v19m5-16v13m5-10v7m5-12v17m5-13v9m5-6v3"/>
+<path id="play" d="M6 4a1 1 0 0 1 1.5-.86l14 8a1 1 0 0 1 0 1.72l-14 8A1 1 0 0 1 6 20Z"/>
+<g id="pause"><rect x="5" y="4" width="4" height="16" rx="1"/><rect x="15" y="4" width="4" height="16" rx="1"/></g>
+<path id="prev" d="m15 18-6-6 6-6"/>
+<path id="next" d="m9 18 6-6-6-6"/>
+<path id="wind" d="M12.8 19.6A2 2 0 1 0 14 16H2m15.4-12a3 3 0 1 1 2.1 5H2m7.6-4A2 2 0 1 0 6 6.2M2 12h18"/>
+<path id="rain" d="M4 13a4 4 0 0 1 2-7 6 6 0 0 1 11 1 4 4 0 0 1 3 7M8 13l-2 5m7-5-3 8m8-8-2 5"/>
+<g id="waves"><path d="M2 6c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2c1.3 0 1.9.5 2.5 1"/></g>
+<g id="moon"><path d="M20.985 12.486A9 9 0 1 1 11.514 3a.5.5 0 0 1 .3.91 6 6 0 0 0 8.276 8.276.5.5 0 0 1 .895.3Z"/><path d="M16 6h5m-2.5-2.5v5"/></g>
+<g id="clock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g>
+<g id="battery"><rect width="17" height="12" x="2" y="6" rx="2"/><path d="M22 10v4M6 10v4m4-4v4m4-4v4"/></g>
+<linearGradient id="fabric">
+ <stop stop-color="#737989"/><stop offset=".04" stop-color="#989ca7"/><stop offset=".24" stop-color="#d4d3d1"/><stop offset=".43" stop-color="#e6e1d7"/><stop offset=".64" stop-color="#c7c5c0"/><stop offset=".85" stop-color="#999ba3"/><stop offset=".975" stop-color="#696d79"/><stop offset="1" stop-color="#a0a4b2"/>
+</linearGradient>
+<linearGradient id="rim">
+ <stop stop-color="#8e91a0"/><stop offset=".05" stop-color="#c7c8ce"/><stop offset=".19" stop-color="#fcf6eb"/><stop offset=".38" stop-color="#e5dfd6"/><stop offset=".72" stop-color="#ccc6bf"/><stop offset=".93" stop-color="#9496a1"/><stop offset="1" stop-color="#c5c1c0"/>
+</linearGradient>
+<linearGradient id="lid" x1=".34" y1="0" x2=".63" y2="1">
+ <stop stop-color="#fffcf7"/><stop offset=".4" stop-color="#f6f2ef"/><stop offset=".85" stop-color="#ddd9d4"/><stop offset="1" stop-color="#f5ede4"/>
+</linearGradient>
+<linearGradient id="base" x2="0" y2="1">
+ <stop stop-color="#332c36" stop-opacity=".2"/><stop offset=".36" stop-color="#686774" stop-opacity="0"/><stop offset=".74" stop-color="#2b2e3b" stop-opacity=".12"/><stop offset=".93" stop-color="#252531" stop-opacity=".47"/><stop offset="1" stop-color="#070919" stop-opacity=".88"/>
+</linearGradient>
+<linearGradient id="spill" x2="0" y2="1">
+ <stop stop-color="#ffe8b4"/><stop offset=".16" stop-color="#fca055" stop-opacity=".68"/><stop offset=".48" stop-color="#ffb165" stop-opacity=".11"/><stop offset="1" stop-color="#ff9d4e" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="keyFace" x2="0" y2="1"><stop stop-color="#e3deda"/><stop offset="1" stop-color="#fcf9f4"/></linearGradient>
+<linearGradient id="keySide" x2="0" y2="1"><stop stop-color="#a4a3a3"/><stop offset="1" stop-color="#c4beb8"/></linearGradient>
+<filter id="soft" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="13"/></filter>
+<filter id="halo" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="tiny"><feGaussianBlur stdDeviation="1.6"/></filter>
+<pattern id="knit" width="6" height="7" patternUnits="userSpaceOnUse">
+ <path stroke="#fff" opacity=".6" stroke-width="1.25" d="m0 0 3 3.5L6 0M0 7l3-3.5L6 7"/>
+ <path stroke="#13141d" opacity=".56" stroke-width="1.8" stroke-linecap="round" d="m1.7 7 1.4-1.6M4.7 3.5l1.4-1.6M-1.3 3.5.1 1.9M1.7 0l1.4-1.6"/>
+</pattern>
+<path id="bodyShape" d="M43 157C34 199 30 267 47 308C91 415 594 425 652 310C672 270 665 191 657 157Z"/>
+<clipPath id="cloth"><use href="#bodyShape"/></clipPath>
+<path id="light" d="M44 157C53 283 644 286 656 157"/>
+<g id="key">
+ <circle r="34" cy="6" fill="#6d6560" opacity=".32" filter="url(#tiny)"/>
+ <circle r="33" cy="2" fill="url(#keySide)"/>
+ <circle r="32" cy="-3" fill="url(#keyFace)" stroke="#fffdf8" stroke-width="1.6"/>
+</g>
+<g id="speaker" stroke="none">
+ <ellipse cx="350" cy="350" rx="259" ry="56" fill="#030514" opacity=".72" filter="url(#soft)"/>
+ <ellipse cx="350" cy="353" rx="229" ry="42" fill="#040514" filter="url(#halo)"/>
+ <use href="#bodyShape" fill="url(#fabric)"/>
+ <g clip-path="url(#cloth)">
+  <rect width="700" height="410" fill="url(#knit)"/>
+  <rect width="700" height="271" y="127" fill="url(#base)"/>
+  <path d="M37 152C45 284 650 288 663 152v124C646 403 39 398 37 276Z" fill="url(#spill)"/>
+ </g>
+ <path d="M44 162C51 288 646 291 656 162L654 140H45Z" fill="#db8a52"/>
+ <path d="M44 154C48 279 649 279 656 154Q653 111 636 96L65 92Q47 111 44 154" fill="url(#rim)"/>
+ <use href="#light" fill="none" stroke="#ff942c" stroke-width="25" filter="url(#soft)"/>
+ <use href="#light" fill="none" stroke="#ffb456" stroke-width="16" filter="url(#halo)"/>
+ <use href="#light" fill="none" stroke="#ffe09f" stroke-width="12"/>
+ <use href="#light" fill="none" stroke="#fffdee" stroke-width="7.5"/>
+ <ellipse cx="350" cy="125" rx="299" ry="91" fill="url(#lid)" stroke="#fff7eb" stroke-width="2"/>
+ <ellipse cx="350" cy="124" rx="271" ry="76" fill="none" stroke="#bdb7b1" opacity=".5" stroke-width="1.2"/>
+ <ellipse cx="350" cy="126" rx="271" ry="76" fill="none" stroke="#fff" opacity=".75"/>
+ <g transform="translate(350 127) scale(1 .48)" fill="none" stroke="#868588" stroke-width="3.4" stroke-linecap="round">
+  <g transform="translate(-182 -8)"><use href="#key" stroke="none"/><path d="M-13-4H13"/></g>
+  <g transform="translate(-94 7)"><use href="#key" stroke="none"/><use href="#moon" transform="translate(-17 -21) scale(1.45)" stroke-width="2.1"/></g>
+  <g transform="translate(0 12)"><use href="#key" stroke="none" transform="scale(1.24)"/><path d="M0-24V-5M-11-18A18 18 0 1 0 11-18" stroke="#ab8e6a" stroke-width="4.2"/></g>
+  <g transform="translate(94 7)"><use href="#key" stroke="none"/><use href="#clock" transform="translate(-16 -20) scale(1.35)" stroke-width="2"/></g>
+  <g transform="translate(182 -8)"><use href="#key" stroke="none"/><path d="M-13-4H13M0-17V9"/></g>
+ </g>
+ <g fill="#999593" font-family="Arial,sans-serif" text-anchor="middle">
+  <text transform="translate(350 87) scale(1 .54)" font-size="19" font-weight="600">S O M I A</text>
+  <ellipse cx="335" cy="171" rx="3.5" ry="1.7"/><ellipse cx="350" cy="171" rx="3.5" ry="1.7" fill="#ffa64e"/><ellipse cx="365" cy="171" rx="3.5" ry="1.7"/>
+ </g>
+ <g transform="translate(350 319)">
+  <rect x="-55" y="-17" width="110" height="38" rx="9" fill="#1a1420" opacity=".52" filter="url(#tiny)"/>
+  <rect x="-55" y="-19" width="110" height="37" rx="9" fill="url(#lid)" stroke="#eeeae7"/>
+  <text x="0" y="6" font-size="16.5" fill="#746e68" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold">S O M I A</text>
+ </g>
+</g>
+</defs>
+</svg>
+<header class="top">
+ <div class="wrap flex">
+  <a class="brand" href="#home" aria-label="眠屿首页"><svg viewBox="0 0 40 40"><use href="#logo"/></svg>眠屿<small>SOMIA</small></a>
+  <nav class="nav" id="nav"><a href="#home">产品概览</a><a href="#sounds">声音体验</a><a href="#specs">规格参数</a><a href="#reviews">用户评价</a></nav>
+  <div class="tools">
+   <button class="bag" title="购物袋" aria-label="购物袋"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><b hidden>1</b></button>
+   <button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="hero" id="home">
+  <div class="scene"><canvas id="land" aria-hidden="true"></canvas></div>
+  <div class="wrap">
+   <div class="copy">
+    <div class="kicker"><svg viewBox="0 0 39 25"><use href="#sound"/></svg><span id="sceneName">海浪轻声 · 01</span></div>
+    <h1><strong>眠屿 <span>S1</span></strong>白噪音助眠机</h1>
+    <p class="tagline">把海浪带到枕边，让世界安静一点。</p>
+    <div class="actions">
+     <button class="buy" id="purchase"><strong>¥ 299</strong>立即购买</button>
+     <button class="listen" data-sound="0"><span class="circle playback"><svg viewBox="0 0 24 24"><use href="#play"/></svg><svg viewBox="0 0 24 24"><use href="#pause"/></svg></span><span id="listenLabel">试听音效</span></button>
+    </div>
+   </div>
+   <svg class="device" id="unit" viewBox="0 0 700 430" role="img" aria-label="暖白色眠屿 S1，环形柔光灯带和编织布面音箱"><use href="#speaker"/></svg>
+   <div class="herofoot flex">
+    <a class="down flex" href="#features"><svg viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7"/></svg>向下探索</a>
+    <div class="pager flex">
+     <div class="count flex"><b id="current">01</b><i></i><span>03</span></div>
+     <button class="circle" id="prevScene" aria-label="上一个声景" title="上一个声景"><svg viewBox="0 0 24 24"><use href="#prev"/></svg></button>
+     <button class="circle" id="nextScene" aria-label="下一个声景" title="下一个声景"><svg viewBox="0 0 24 24"><use href="#next"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div class="features" id="features">
+  <div class="wrap">
+   <div class="benefit"><svg viewBox="0 0 24 24"><use href="#waves"/></svg><div><b>24 种自然原声</b><p>实地采录，沉浸放松</p></div></div>
+   <div class="benefit"><svg viewBox="0 0 24 24"><use href="#moon"/></svg><div><b>暖光小夜灯</b><p>三档柔光，不刺眼</p></div></div>
+   <div class="benefit"><svg viewBox="0 0 24 24"><use href="#clock"/></svg><div><b>定时关机</b><p>30 / 60 / 90 分钟</p></div></div>
+   <div class="benefit"><svg viewBox="0 0 24 24"><use href="#battery"/></svg><div><b>20 小时续航</b><p>一晚好眠，无需插电</p></div></div>
+  </div>
+ </div>
+ <section class="library section" id="sounds">
+  <div class="wrap grid">
+   <div>
+    <div class="eyebrow">SOUND LIBRARY</div>
+    <h2>闭上眼，换个地方睡。</h2>
+    <p class="desc">从海岸到松林，精选 24 段自然原声。<br>轻轻盖住窗外的车流声，留下均匀的呼吸声。</p>
+    <p class="desc" id="promise">所有声音均预先录制，无需联网。</p>
+   </div>
+   <div id="tracks"></div>
+  </div>
+ </section>
+ <section class="specs section" id="specs">
+  <div class="wrap grid">
+   <figure class="visual">
+    <svg class="device" viewBox="0 0 700 430" role="img" aria-label="眠屿 S1 机身细节">
+     <use href="#speaker"/>
+     <g class="scar">
+      <path d="M296 308q54-25 108 0v23q-54 26-108 0Z" fill="#2a2321" filter="url(#halo)"/>
+      <path d="M293 318Q350 273 407 318Q350 363 293 318" fill="#99887c"/>
+      <circle cx="350" cy="318" r="22" fill="#31231e"/>
+      <circle id="pupil" cx="350" cy="318" r="16" fill="#080808"/>
+      <ellipse cx="342" cy="311" rx="5" ry="3" fill="#c4bfac"/>
+     </g>
+    </svg>
+   </figure>
+   <div>
+    <div class="eyebrow">SPECIFICATIONS</div>
+    <h2>规格参数</h2>
+    <dl>
+     <div><dt>产品型号</dt><dd>眠屿 S1 · 云朵白</dd></div>
+     <div><dt>机身尺寸</dt><dd>128 × 128 × 76 mm</dd></div>
+     <div><dt>供电方式</dt><dd>USB-C / 4000 mAh 锂电池</dd></div>
+     <div><dt>麦克风</dt><dd>无</dd></div>
+     <div><dt>内置声源</dt><dd class="fault glitch" id="sources">24 段自然原声</dd></div>
+     <div><dt id="timerName">定时关机</dt><dd class="fault" id="timerValue">30 / 60 / 90 分钟</dd></div>
+     <div><dt>适用人数</dt><dd class="fault" id="people">1 人</dd></div>
+    </dl>
+   </div>
+  </div>
+ </section>
+ <section class="reviews section" id="reviews">
+  <div class="wrap narrow">
+   <div class="eyebrow">REVIEWS</div>
+   <div class="titlebar"><h2>用户评价</h2><div class="rating flex"><span class="stars">★★★★★</span>4.9</div></div>
+   <article class="comment">
+    <div class="meta"><span class="avatar">林</span>林**<span class="stars">★★★★★</span><small>已购 · 云朵白</small></div>
+    <p>靠马路的房间也能睡个整觉了。最喜欢海浪那段，仔细听也找不到循环的地方。夜灯开一档刚好够我半夜摸到水杯。</p>
+   </article>
+   <article class="comment">
+    <div class="meta"><span class="avatar">北</span>北**<span class="stars">★★★★☆</span><small>已购 · 云朵白</small></div>
+    <p>说好半小时关机，海浪是停了，呼吸声还在。我以为是我自己的，就憋了一会儿气。</p>
+    <p>它也憋住了。比我晚了一点。</p>
+   </article>
+   <article class="comment">
+    <div class="meta"><span class="avatar">许</span>许**<span class="stars">★☆☆☆☆</span><small>已购 · 云朵白</small></div>
+    <p>一个人住，怎么把第二个人删掉？昨天把机器退了，今晚声音又来了。这次是从枕头另一边传过来的。</p>
+    <div class="reply">眠屿官方回复<br>您好，您退回的机器已经拆封检查过了。里面只有您的呼吸声。请您确认一下，留在家里的是哪一位？</div>
+   </article>
+   <article class="comment thread" id="thread">
+    <div class="meta"><span class="avatar">我</span>我<span class="stars">★★★★★</span><small id="posted">刚刚发布</small></div>
+    <p class="glitch" id="myPost">我还没有买。</p>
+    <p>每次有人往下翻，我都能看清一点。现在能看清脸了。</p>
+    <div class="reply">眠屿官方回复<br>请您稍等。对方还在读这条评价。</div>
+   </article>
+  </div>
+ </section>
+ <section class="ending" id="ending">
+  <div class="wrap">
+   <div class="eyebrow glitch" id="live">正在同步呼吸</div>
+   <h2 id="endTitle">枕边有两个人。</h2>
+   <div class="echo" aria-hidden="true"><div class="waveform"></div><i></i><div class="waveform"></div></div>
+   <div id="stopPanel">
+    <p class="status">已陪伴你 <span id="time">00:00</span>　·　第二声源越来越近</p>
+    <button id="disconnect"><svg viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg><span>关闭第二声源</span></button>
+   </div>
+   <div id="after" hidden aria-live="polite">
+    <p id="endingText"></p>
+    <button class="reset" hidden>重新开始</button>
+   </div>
+  </div>
+ </section>
+</main>
+<dialog aria-labelledby="bagTitle">
+ <div class="titlebar"><h2 id="bagTitle">购物袋</h2><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+ <div class="order"><svg viewBox="0 0 700 430"><use href="#speaker"/></svg><div><b>眠屿 S1 白噪音助眠机</b><p>云朵白　·　¥ 299</p></div></div>
+ <div class="totals flex"><div class="quantity flex"><button id="less" aria-label="减少数量"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="qty">1</span><button id="more" aria-label="增加数量"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div><strong id="total">合计 ¥ 299</strong></div>
+ <button class="buy" id="checkout">确认购买</button>
+ <p id="orderNote" aria-live="polite"></p>
+</dialog>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const all=selector=>document.querySelectorAll(selector);
+const start=performance.now();
+const names=['海浪轻声','松林晚风','窗边细雨'];
+const copy=['把海浪带到枕边，让世界安静一点。','把松林晚风藏进每一次深呼吸。','让雨落在窗外，把好梦留在枕边。'];
+const two=n=>String(n).padStart(2,'0');
+let scene=0;
+function randomSource(seed){
+ return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+}
+// Paint the entire landscape from a repeatable noise field, including the stone ledge.
+const canvas=$('#land'),ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+const rand=randomSource(63),field=Float32Array.from({length:65536},rand);
+function noise(x,y){
+ const u=Math.floor(x),v=Math.floor(y),i=(u&255)+((v&255)<<8);
+ let a=x-u,b=y-v;
+ a=a*a*(3-2*a);b=b*b*(3-2*b);
+ return (field[i]*(1-a)+field[(i+1)&65535]*a)*(1-b)+(field[(i+256)&65535]*(1-a)+field[(i+257)&65535]*a)*b;
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,k=Math.min(2,devicePixelRatio,2300/w,1800/h);
+ canvas.width=Math.round(w*k);canvas.height=Math.round(h*k);
+ ctx.scale(k,k);
+ const mobile=w<=740, r=randomSource(455), horizon=h*(mobile?.666:.615);
+ const mx=w*(mobile?.844:.829),my=h*(mobile?.539:.24),mr=Math.min(w*.049,h*(mobile?.038:.062));
+ const sky=[['#08162f','#1f3d70','#5776ac','#c7b3bd','#fbceb5'],['#071724','#224852','#528088','#b7c2ab','#d1cbb0'],['#131e34','#364563','#677692','#b4afbd','#ccc9cf']][scene];
+ function fill(stops,gradient){
+  for(const [at,color] of stops)gradient.addColorStop(at,color);
+  ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+ }
+ fill(sky.map((c,i)=>[[0,.44,.77,.946,1][i],c]),ctx.createLinearGradient(0,0,0,horizon));
+ fill([[0,'#fff7e65e'],[.33,'#d8e2ff1f'],[1,'#adc7ff00']],ctx.createRadialGradient(mx,my,1,mx,my,h*.54));
+ for(let i=0;i<w*h/1870;i++){
+  const x=r()*w,y=r()*horizon*.84,size=r()**5*1.1+.3;
+  ctx.fillStyle='rgba(250,250,255,'+(.14+r()*.8)*(1-y/horizon)+')';
+  ctx.beginPath();ctx.arc(x,y,size,0,7);ctx.fill();
+  if(size>1.25){ctx.fillRect(x-.4,y-4,.8,8);ctx.fillRect(x-3,y-.4,6,.8)}
+ }
+ if(scene!==2){
+  fill([[0,'#fff3d6a6'],[.3,'#ffecd235'],[1,'#d6e3ff00']],ctx.createRadialGradient(mx,my,mr*.78,mx,my,mr*2.7));
+  ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.fillStyle='#fff9e7';ctx.fill();
+  ctx.save();ctx.clip();
+  for(let i=-mr;i<=mr;i+=1.5)for(let j=-mr;j<=mr;j+=1.5){
+   ctx.fillStyle='rgba(185,161,141,'+Math.max(0,noise(25+i/12,30+j/12)*.22+r()*.07-.11)+')';
+   ctx.fillRect(mx+i,my+j,1.5,1.5)
+  }
+  ctx.restore();
+ }
+ // Successive ridges dissolve into the mist.
+ for(let j=0;j<4;j++){
+  const hue=scene===1?['#648080','#45666e','#244652','#132f3b']:['#7883a4','#546a91','#344e76','#1d355a'];
+  ctx.fillStyle=hue[j];ctx.beginPath();ctx.moveTo(0,horizon+1);
+  for(let x=0;x<w+2;x++){
+   const t=x/w,f=t*7+22*j;
+   let elevation=(.071+.094*noise(f*.8,49)+.055*noise(f*3,31)+.023*noise(f*10,15)+.011*r())*(1-j*.19);
+   elevation*=(.29+Math.abs(t-.51)*1.8)*(mobile?.46:1);
+   const y=horizon-h*(elevation+.10*noise(f*.8,7+j)-j*.037);
+   ctx.lineTo(x,y);
+   if(scene===1&&r()>.58){
+    const ht=r()**3*(4+j*9);
+    ctx.lineTo(x+ht*.18,y-ht);ctx.lineTo(x+ht*.32,y);
+   }
+  }
+  ctx.lineTo(w,horizon);ctx.closePath();ctx.fill();
+  fill([[0,'#c3c9ee00'],[1,'#ffd6d22b']],ctx.createLinearGradient(0,horizon-h*.11,0,horizon));
+ }
+ ctx.save();ctx.beginPath();ctx.rect(0,horizon,w,h-horizon);ctx.clip();
+ fill([[0,scene===1?'#8bafb2':'#a6b6d8'],[.14,'#5f7fa5'],[.52,'#2a476b'],[1,'#0d1d36']],ctx.createLinearGradient(0,horizon,0,h));
+ for(let i=0;i<w*11;i++){
+  const v=r()**1.65,x=r()*w,y=horizon+(h-horizon)*v;
+  const glow=Math.exp(-(((x-mx)/(40+v*280))**2)*.8);
+  ctx.fillStyle=r()>.5?'rgba(246,220,203,'+(r()*.21+glow*r()*.85)+')':'rgba(23,47,91,'+(r()*.27)+')';
+  ctx.fillRect(x,y,r()*(23+v*60),.34+v*r()*2);
+ }
+ ctx.restore();
+ if(scene===2){
+  ctx.strokeStyle='#e4edff39';ctx.lineWidth=.7;ctx.beginPath();
+  for(let i=0;i<1200;i++){
+   const x=r()*w,y=r()*h;ctx.moveTo(x,y);ctx.lineTo(x-3,y+7+r()*17)
+  }
+  ctx.stroke();
+ }
+ fill([[0,'#091932db'],[.26,'#0b1b36bf'],[.65,'#0b1b3605'],[1,'#0719300a']],ctx.createLinearGradient(0,0,w,0));
+ if(mobile)fill([[0,'#05142e20'],[.51,'#11254d85'],[.7,'#06152700']],ctx.createLinearGradient(0,0,0,h));
+ const box=$('#unit').getBoundingClientRect(),container=canvas.getBoundingClientRect();
+ const cx=box.left+box.width/2-container.left,cy=box.top+box.height*.82-container.top;
+ const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),data=pixels.data;
+ for(let j=0;j<canvas.height;j++){
+  const y=j/k,z=(y-cy)/box.height;
+  for(let i=0;i<canvas.width;i++){
+   const x=i/k,u=(x-cx)/box.width,p=(j*canvas.width+i)*4;
+   let grain=(r()-.5)*7;
+   if(z>-.23){
+    const d=(u-.31)**2*.24+noise(x*.016,0)*.034+noise(x*.054,0)*.015+r()*.006;
+    const edge=z+.149-d;
+    if(edge>0){
+     const f=z-.082-.047*noise(x*.018,4)-.023*noise(x*.095,4)+.056*u+.17*u*u;
+     const a=30*noise(x*.008,y*.021)+18*noise(x*.035,y*.13)+22*noise(x*.088,y*.28)+14*r()-42;
+     const shade=Math.max(.12,1-Math.abs(u)*.7);
+     let l=(65+a)*shade*(1.25-z*2.3);
+     if(f>0)l=(15+noise(x*.06,y*.045)*20+a*.72)*Math.max(.08,1-f*4);
+     if(edge<.008)l+=33*r();
+     const amber=Math.exp(-u*u*5-z*z*110)*32;
+     data[p]=l*.92+amber;data[p+1]=l*1.13+amber*.63;data[p+2]=l*1.49+11;
+     grain*=1.6;
+    }
+   }
+   data[p]+=grain;data[p+1]+=grain;data[p+2]+=grain;
+  }
+ }
+ ctx.putImageData(pixels,0,0);
+ fill([[0,'#040b1d00'],[1,'#030e22cb']],ctx.createLinearGradient(0,h*.67,0,h));
+}
+draw();
+let resizing;
+addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(draw,120)});
+function changeScene(offset){
+ scene=(scene+offset+3)%3;
+ $('#current').textContent=two(scene+1);
+ $('.count').style.setProperty('--p',(scene+1)*100/3+'%');
+ $('#sceneName').textContent=names[scene]+' · '+two(scene+1);
+ $('.tagline').textContent=copy[scene];
+ $('.listen').dataset.sound=scene;
+ stopAudio();
+ draw();
+}
+$('#prevScene').onclick=()=>changeScene(-1);
+$('#nextScene').onclick=()=>changeScene(1);
+// Playback and shopping bag
+const icons=['waves','wind','rain','sound'];
+[...names,'室内呼吸'].forEach((name,i)=>{
+ const row=document.createElement('button');
+ row.className='track';
+ row.dataset.sound=i;
+ row.innerHTML='<svg class="symbol" viewBox="'+(i===3?'0 0 39 25':'0 0 24 24')+'"><use href="#'+icons[i]+'"/></svg><b>'+name+'</b><span class="waveform" aria-hidden="true"></span>'+$('.listen .playback').outerHTML;
+ $('#tracks').append(row);
+});
+all('.waveform').forEach((wave,index)=>{
+ const random=randomSource(index*317+31);
+ for(let j=0;j<130;j++){
+  const bar=document.createElement('i');
+  const v=index>=3?Math.pow(.5+.5*Math.sin(j*.23),1.75):1;
+  bar.style.setProperty('--h',4+(25+random()*67)*v+'%');
+  bar.style.setProperty('--d',-(random()*.34+j*.037)+'s');
+  wave.append(bar);
+ }
+});
+let audio,active=-1,voice=null;
+function renderPlayback(){
+ all('[data-sound]').forEach(btn=>{
+  const playing=Number(btn.dataset.sound)===active;
+  btn.classList.toggle('playing',playing);
+  btn.setAttribute('aria-pressed',String(playing));
+ });
+ $('#listenLabel').textContent=$('.listen').classList.contains('playing')?'停止试听':'试听音效';
+}
+function stopAudio(){
+ if(voice){
+  const now=audio.currentTime;
+  voice.gain.gain.cancelScheduledValues(now);
+  voice.gain.gain.setTargetAtTime(0,now,.045);
+  voice.node.stop(now+.24);
+  voice=null;
+ }
+ active=-1;
+ renderPlayback();
+}
+// Each preview is synthesized on demand. Nothing is read from an input device.
+function preview(id){
+ const wasPlaying=active===id;
+ stopAudio();
+ if(wasPlaying)return;
+ audio??=new (window.AudioContext||window.webkitAudioContext)();
+ audio.resume();
+ const rate=audio.sampleRate,duration=16;
+ const buffer=audio.createBuffer(1,rate*duration,rate),data=buffer.getChannelData(0);
+ let lo=0,mid=0,drop=0;
+ for(let i=0;i<data.length;i++){
+  const t=i/rate,white=Math.random()*2-1;
+  lo+=.025*(white-lo);
+  mid+=.23*(white-mid);
+  const sea=.55+.36*Math.cos(1.1*t+Math.sin(.93*t)*.7);
+  const wind=.6+.21*Math.sin(1.9*t)+.18*Math.cos(2.3*t);
+  const breath=Math.pow(Math.abs(Math.sin(t*1.47)),1.8)*(.74+Math.sin(t*1.47)*.2);
+  drop=Math.random()<.001?Math.random():drop*.995;
+  data[i]=[(lo*1.8+mid*.28)*sea,lo*wind*2.4,(white*.23+mid*.3)*(.6+drop), (mid-lo)*.7*breath][id];
+ }
+ const node=audio.createBufferSource(),gain=audio.createGain(),t=audio.currentTime;
+ node.buffer=buffer;node.connect(gain);gain.connect(audio.destination);
+ gain.gain.setValueAtTime(0,t);
+ gain.gain.linearRampToValueAtTime(.38,t+.8);
+ gain.gain.setValueAtTime(.38,t+duration-1);
+ gain.gain.linearRampToValueAtTime(0,t+duration);
+ node.onended=()=>{
+  if(voice?.node===node){voice=null;active=-1;renderPlayback()}
+  node.disconnect();gain.disconnect();
+ };
+ node.start();
+ active=id;voice={node,gain};renderPlayback();
+}
+all('[data-sound]').forEach(btn=>btn.onclick=()=>preview(Number(btn.dataset.sound)));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});
+renderPlayback();
+const menu=$('.menu'),nav=$('#nav');
+function toggleMenu(open){
+ nav.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',String(open));
+}
+menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+const bag=$('dialog'),checkout=$('#checkout');
+let qty=0,ordered=false;
+function updateBag(value){
+ qty=Math.min(99,Math.max(0,value));
+ $('.bag b').hidden=!qty;
+ $('.bag b').textContent=qty;
+ $('#qty').textContent=qty;
+ $('#total').textContent='合计 ¥ '+299*qty;
+ $('.order').hidden=$('.totals').hidden=!qty;
+ $('#more').disabled=qty===99;
+ $('#orderNote').textContent='';
+ $('#bagTitle').textContent=qty?'购物袋':ordered?'已确认购买':'购物袋还是空的';
+ checkout.textContent=qty?'确认购买':ordered?'继续浏览':'加入眠屿 S1';
+}
+$('.bag').onclick=()=>{updateBag(qty);bag.showModal()};
+$('#purchase').onclick=()=>{updateBag(qty||1);bag.showModal()};
+$('.close').onclick=()=>bag.close();
+bag.onclick=e=>{
+ const rect=bag.getBoundingClientRect();
+ if(e.target===bag&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))bag.close();
+};
+$('#more').onclick=()=>updateBag(qty+1);
+$('#less').onclick=()=>updateBag(qty-1);
+checkout.onclick=()=>{
+ if(!qty){if(ordered)bag.close();else updateBag(1);return}
+ ordered=true;updateBag(0);
+ $('#orderNote').textContent='体验订单已确认，无需付款。';
+};
+
+const elapsed=()=>Math.floor((performance.now()-start)/1000);
+const clockText=s=>two(Math.floor(s/60))+':'+two(s%60);
+const room=$('.track:last-child'),finale=$('#ending');
+let finished=false;
+// Each change happens once, even when revisiting an earlier part of the page.
+function enter(selector,fn,offset=12){
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   observer.disconnect();
+   fn();
+  }
+ },{rootMargin:'0px 0px -'+Math.round(innerHeight*offset/100)+'px 0px'});
+ observer.observe($(selector));
+}
+enter('.track:last-child',()=>{
+ setTimeout(()=>{
+  room.querySelector('b').textContent='你的呼吸';
+  $('#promise').textContent='所有声音均预先录制。最后一段除外。';
+ },1150);
+});
+enter('#sources',()=>{
+ $('#specs').classList.add('wrong');
+ $('#sources').textContent='24 段原声 ＋ 1 路实时呼吸';
+ setTimeout(()=>{
+  $('#timerName').textContent='关机后';
+  $('#timerValue').textContent='继续聆听，直到你睡着';
+ },820);
+ setTimeout(()=>{$('#people').textContent='1 人　／　当前 2 人'},1640);
+},7);
+function look(){
+ const y=$('.visual').getBoundingClientRect().top/innerHeight;
+ $('#pupil').setAttribute('cx',350+Math.max(-9,Math.min(9,16*(y-.25))));
+}
+addEventListener('scroll',look,{passive:true});
+enter('#thread',()=>{
+ $('#thread').classList.add('wrong');
+ $('#myPost').textContent=ordered?'刚刚买了，已经到了。':'不用买，也能用。';
+ const posted=elapsed();
+ const updatePost=()=>{$('#posted').textContent='已发布 '+(elapsed()-posted+3)+' 秒'};
+ updatePost();
+ const timer=setInterval(()=>{if(finished)clearInterval(timer);else updatePost()},1000);
+},5);
+enter('#endTitle',()=>{
+ finale.classList.add('wrong');
+ const tick=()=>{$('#time').textContent=clockText(elapsed())};
+ tick();
+ const interval=setInterval(()=>{if(finished)clearInterval(interval);else tick()},500);
+ setTimeout(()=>{if(!finished)$('#disconnect span').textContent='让另一位离开'},3800);
+},5);
+$('#disconnect').onclick=()=>{
+ finished=true;
+ stopAudio();
+ finale.classList.add('ended');
+ $('#stopPanel').hidden=true;
+ $('#live').textContent='第二声源已关闭';
+ $('#endTitle').textContent='剩余 1 人';
+ const line=$('#endingText');
+ $('#after').hidden=false;
+ line.textContent='第二声源在线时长　'+clockText(elapsed());
+ setTimeout(()=>{line.style.opacity='0'},2200);
+ setTimeout(()=>{
+  $('#live').textContent='第一声源留言';
+  line.innerHTML='你来之前，我就在这张床上了。<br>你才是第二个。';
+  line.style.opacity='1';
+  $('.reset').hidden=false;
+  document.title='眠屿 S1 · 剩余 1 人';
+ },4300);
+};
+$('.reset').onclick=()=>{
+ history.scrollRestoration='manual';
+ history.replaceState(null,'',location.pathname);
+ location.reload();
+};
+</script>
+</body>
+</html>
