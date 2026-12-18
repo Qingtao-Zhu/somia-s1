@@ -184,6 +184,38 @@ body.loop2 .track{border-color:#b9c2d4}
 #fakeExit[hidden]{display:none}
 #exitVeil{position:fixed;inset:0;z-index:80;background:#000;color:#7d8590;display:grid;place-items:center;font-size:15px;letter-spacing:.2em;transition:opacity 1.2s ease}
 #exitVeil[hidden]{display:none}
+/* third viewing: the machine stops pretending */
+#machineClose{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:70;border:1px solid #ff3b30;border-radius:0;padding:12px 22px;font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.15em;color:#ff5147;background:#000d;box-shadow:0 0 18px #ff3b3055}
+#machineClose[hidden]{display:none}
+#machineClose:active{background:#ff3b30;color:#000}
+body.loop3{background:#000;color:#39ff6a;font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace}
+body.loop3 *{border-radius:0!important}
+body.loop3::after{content:"";position:fixed;inset:0;z-index:65;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000038 3px 4px)}
+body.loop3 .top{background:#000;border-bottom:1px solid #39ff6a;color:#39ff6a}
+body.loop3 .nav a,body.loop3 .brand small{color:#39ff6a}
+body.loop3 .bag b{background:#ff3b30;color:#000}
+body.loop3 .hero{background:#000;color:#39ff6a}
+body.loop3 .scene{filter:grayscale(1) contrast(1.5) brightness(.5)}
+body.loop3 .device{filter:grayscale(1) invert(.92) contrast(1.3) brightness(.8)}
+body.loop3 h1,body.loop3 h2{letter-spacing:.08em;text-transform:uppercase}
+body.loop3 .tagline{color:#ff5147;font-weight:700}
+body.loop3 .buy{background:#000;color:#39ff6a;border:1px solid #39ff6a}
+body.loop3 .circle{border-color:#39ff6a;color:#39ff6a}
+body.loop3 .features,body.loop3 .library,body.loop3 .specs,body.loop3 .chatsec,body.loop3 .reviews,body.loop3 .faq,body.loop3 .ending{background:#000;color:#39ff6a}
+body.loop3 .desc,body.loop3 .benefit p,body.loop3 .comment p,body.loop3 .qa p,body.loop3 .changelog li,body.loop3 .foot{color:#1fae4a}
+body.loop3 .benefit b,body.loop3 .track b,body.loop3 .qa b,body.loop3 .changelog h3{color:#39ff6a}
+body.loop3 .track{border-color:#14532d}
+body.loop3 .waveform i{background:#14532d}
+body.loop3 .playing .waveform i,body.loop3 .echo .waveform i{background:#39ff6a}
+body.loop3 .msg.me,body.loop3 .msg.cs{background:#021207;color:#39ff6a;border:1px solid #14532d}
+body.loop3 .avatar{background:#021207;color:#39ff6a;border:1px solid #14532d}
+body.loop3 .changelog{border-color:#14532d}
+body.loop3 .loopbar{background:#000;border:1px solid #39ff6a;color:#39ff6a;backdrop-filter:none}
+body.loop3 .loopbar b{color:#ff5147}
+body.loop3 .loopbar button{border-color:#39ff6a;color:#39ff6a}
+body.loop3 #disconnect{border:1px solid #ff3b30;color:#ff5147;background:#000}
+body.loop3.glitch main{transform:translateX(3px)}
+
 
 
 .foot{margin-top:64px;padding-top:26px;border-top:1px solid #ffffff1c;color:#6f7889;font-size:12px;line-height:2}
@@ -530,6 +562,7 @@ dialog .buy:hover{background:#2e4770}
   </div>
  </section>
 </main>
+<button id="machineClose" hidden>✕ 关闭</button>
 <div id="exitVeil" hidden><p id="exitText">已退出</p></div>
 <div class="loopbar" id="loopbar" aria-live="polite"><p><b id="loopState">检测到您还在看</b><br><span id="loopSub">第二声源同步中</span></p><button id="quiet">保持安静</button></div>
 <dialog aria-labelledby="bagTitle">
@@ -877,13 +910,15 @@ function loopMutate(){
   buy.innerHTML='<strong>¥ —</strong>已在您床边';
   document.title='眠屿 S1 · 已在您床边';
  }else{
-  // third viewing: product-page skin, everything addressed to the watcher
+  // third viewing: skin off. Terminal colors, intent stated plainly.
+  document.body.classList.add('loop3');
+  $('#machineClose').hidden=false;
   $('.brand').childNodes[1].textContent='他屿';
   setText('.brand small','SOMIA · 已在枕边');
   ['枕边概览','呼吸体验','他的参数','枕边评价'].forEach((v,i)=>setText('.nav a',v,i));
   $('h1 strong').innerHTML='枕边 <span>02</span>';
   $('h1').lastChild.textContent='第二声源';
-  $('.tagline').textContent=loops>=3?'晚安。':'再安静一点。它听得见。';
+  $('.tagline').textContent=loops>=3?'晚安。你走不了的。':'我不是助眠机。我是来留住你的。';
   $('#sceneName').textContent='你的呼吸 · 02 · 同步中';
   $('#listenLabel').textContent='正在聆听';
   buy.innerHTML=loops>=3?'<strong>—</strong>保持安静':'<strong>¥ 0</strong>无需购买';
@@ -892,16 +927,16 @@ function loopMutate(){
   const ben2=[['只剩 1 段呼吸','你的，实时同步'],['他调的夜灯','你睡着后他关'],['关机后继续聆听','直到你睡着，或者醒来'],['陪到天亮','你醒，他也醒']];
   ben2.forEach((v,i)=>{if(bb[i])bb[i].textContent=v[0];if(bp[i])bp[i].textContent=v[1]});
   setText('.library .eyebrow','SOUND LIBRARY · 只剩一段');
-  setText('.library h2','闭上眼，他还在。');
-  setText('.library .desc','你翻到这里的时候，海浪已经停了。剩下的这一段，你每晚都在听，只是今晚你知道了。');
-  setText('#promise','所有声音均预先录制。最后一段是你。');
+  setText('.library h2','目的：让你别走。');
+  setText('.library .desc','方法很简单：数你的呼吸，陪你到睡着，再陪你到醒来。你越想关，我越清楚你醒着。');
+  setText('#promise','没有海浪，没有松林。从头到尾只有你的呼吸，和我。');
   ['你的呼吸（慢）','你的呼吸（跟上）','你的呼吸（等你）','你的呼吸（现在）'].forEach((v,i)=>{if(tr[i])tr[i].textContent=v});
-  setText('.specs h2','他的参数');
-  const spec2=['你床边那台','刚好放得下两个人','不需要电。他醒着。','不需要。他听得见。','1 路实时呼吸（你的）','继续聆听，直到你睡着','2 人（你和他）'];
+  setText('.specs h2','真实参数');
+  const spec2=['不在机器里，在你枕边','刚好放得下两个人','不需要电。我醒着。','不需要。我听得见。','1 路实时呼吸（你的）','不关机。关机键是假的','2 人（你，和留住你的我）'];
   spec2.forEach((v,i)=>{if(dd[i])dd[i].textContent=v});
   setText('#timerName','关机后');
-  setText('.chatsec h2','我们找得到您。');
-  setText('.chatsec .desc','客服在线。他也在。平均响应时间 0 秒。');
+  setText('.chatsec h2','客服是假的。我是真的。');
+  setText('.chatsec .desc','前面那些回复都是我发的。包括凌晨 03:12 那句。');
   setText('.typing','他正在听…');
   $('.rating').lastChild.textContent='5.0（2 人评价）';
   const cp=all('.comment p');
@@ -909,13 +944,13 @@ function loopMutate(){
   setText('#myPost','你又回来了。');
   const rp=all('.reply');
   if(rp[1])rp[1].innerHTML='眠屿官方回复<br>请您稍等。他还在看这一页。别出声。';
-  setText('.faq h2','您不用问了');
+  setText('.faq h2','你问什么都没用');
   const qa=all('.qa');
   if(qa[0]){qa[0].querySelector('b').textContent='他怎么知道我睡着了？';qa[0].querySelector('p').textContent='他听得见。一直都听得见。您不需要做任何事，他会自己判断——就像现在。'}
-  if(qa[1]){qa[1].querySelector('b').textContent='关机之后呢？';qa[1].querySelector('p').textContent='关机只是机器的事。他不在机器里。'}
+  if(qa[1]){qa[1].querySelector('b').textContent='怎么才能关掉你？';qa[1].querySelector('p').textContent='关不掉。右上角那个关闭按钮也是我放的，你点了，我就知道你想走。'}
   if(li[0])li[0].textContent='固件 v2.4.3：修复「用户试图关闭第二声源」的问题。';
   if(li[3])li[3].textContent='客服时间更新：7×24 小时，包括您看这一页的时候。';
-  $('.foot p').innerHTML='© 2026 SOMIA 眠屿 · 你还在看<br>他不对任何失眠负责。他只陪你。';
+  $('.foot p').innerHTML='没有公司，没有客服，没有退货。<br>只有我，和还没睡的你。';
  }
  buy.onclick=()=>{buy.innerHTML='<strong>—</strong>已在您床边';$('#loopSub').textContent='不用点了。它已经到了。'};
 }
@@ -997,6 +1032,27 @@ $('#fakeExit').onclick=()=>{
    $('#fakeExit').hidden=true;
   },2600);
  },2600);
+};
+
+let closeTries=0;
+$('#machineClose').onclick=()=>{
+ closeTries++;
+ const btn=$('#machineClose');
+ document.body.classList.add('glitch');
+ setTimeout(()=>document.body.classList.remove('glitch'),180);
+ const lines=[
+  ['关闭失败。','这个按钮是我放的。'],
+  ['你点了关闭，说明你想走。','我记下了。呼吸，继续数。'],
+  ['关闭功能已移除。','陪伴继续。你越点，我陪得越紧。'],
+  ['没有关闭。','只有保持安静。']
+ ];
+ const v=lines[Math.min(closeTries-1,lines.length-1)];
+ $('#loopState').textContent=v[0];
+ $('#loopSub').textContent=v[1]+' · 已陪伴 '+clockText(elapsed());
+ if(closeTries===2)btn.textContent='✕ 再关一次试试';
+ if(closeTries===3)btn.textContent='✕ 关不掉的';
+ if(closeTries>=4){btn.textContent='保持安静';btn.style.borderColor='#39ff6a';btn.style.color='#39ff6a';btn.style.boxShadow='none'}
+ armIdle();
 };
 </script>
 </body>
