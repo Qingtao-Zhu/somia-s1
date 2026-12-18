@@ -166,6 +166,8 @@ dd{text-align:right}
 .changelog h3{margin:0 0 16px;font-size:15px;font-weight:600;color:#cdd7ea}
 .changelog li{line-height:2;font-size:14px;color:#9fb0c9}
 .changelog ul{margin:0;padding-left:18px}
+.stock{margin:14px 2px 0;font-size:13px;color:#9ca8bd;letter-spacing:.02em}
+body.loop3 .stock{color:#39ff6a}
 .loopbar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:min(92%,520px);display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #ffffff2a;border-radius:18px;background:#0a0d13e8;color:#c3c8d1;font-size:13px;backdrop-filter:blur(10px);transition:transform .8s ease}
 .loopbar.on{transform:translate(-50%,0)}
 .loopbar p{flex:1;min-width:0;line-height:1.5}
@@ -405,6 +407,7 @@ dialog .buy:hover{background:#2e4770}
      <button class="buy" id="purchase"><strong>¥ 299</strong>立即购买</button>
      <button class="listen" data-sound="0"><span class="circle playback"><svg viewBox="0 0 24 24"><use href="#play"/></svg><svg viewBox="0 0 24 24"><use href="#pause"/></svg></span><span id="listenLabel">试听音效</span></button>
     </div>
+    <p class="stock" id="stock">现货 · 库存 128 台 · 今日已售 37 · 退货率 0.4%</p>
    </div>
    <svg class="device" id="unit" viewBox="0 0 700 430" role="img" aria-label="暖白色眠屿 S1，环形柔光灯带和编织布面音箱"><use href="#speaker"/></svg>
    <div class="herofoot flex">
@@ -471,6 +474,7 @@ dialog .buy:hover{background:#2e4770}
    <h2>有问题，随时找我们。</h2>
    <p class="desc">在线客服 7×24 小时值守，平均响应时间 3 秒。</p>
    <div class="chatbox">
+    <div class="msg sys" id="csState">客服在线 · 当前接待 1 人 · 平均响应 3 秒</div>
     <div class="msg sys">以下为用户与眠屿客服的真实对话记录（已脱敏）</div>
     <div class="msg me">请问这款真的没有麦克风吗？参数里写的「无」，有点不放心。<small>23:47</small></div>
     <div class="msg cs">您好，眠屿 S1 不搭载麦克风，不联网，所有声音均为本地预录，请您放心使用。<small>23:47</small></div>
@@ -491,26 +495,26 @@ dialog .buy:hover{background:#2e4770}
    <div class="eyebrow">REVIEWS</div>
    <div class="titlebar"><h2>用户评价</h2><div class="rating flex"><span class="stars">★★★★★</span>4.9</div></div>
    <article class="comment">
-    <div class="meta"><span class="avatar">林</span>林**<span class="stars">★★★★★</span><small>已购 · 云朵白</small></div>
+    <div class="meta"><span class="avatar">林</span>林**<span class="stars">★★★★★</span><small>已购 · 云朵白 · 11月2日</small></div>
     <p>靠马路的房间也能睡个整觉了。最喜欢海浪那段，仔细听也找不到循环的地方。夜灯开一档刚好够我半夜摸到水杯。</p>
    </article>
    <article class="comment">
-    <div class="meta"><span class="avatar">北</span>北**<span class="stars">★★★★☆</span><small>已购 · 云朵白</small></div>
+    <div class="meta"><span class="avatar">北</span>北**<span class="stars">★★★★☆</span><small>已购 · 云朵白 · 11月19日 03:12</small></div>
     <p>说好半小时关机，海浪是停了，呼吸声还在。我以为是我自己的，就憋了一会儿气。</p>
     <p>它也憋住了。比我晚了一点。</p>
    </article>
    <article class="comment">
-    <div class="meta"><span class="avatar">许</span>许**<span class="stars">★☆☆☆☆</span><small>已购 · 云朵白</small></div>
+    <div class="meta"><span class="avatar">许</span>许**<span class="stars">★☆☆☆☆</span><small>已购 · 云朵白 · 12月1日 03:12</small></div>
     <p>一个人住，怎么把第二个人删掉？昨天把机器退了，今晚声音又来了。这次是从枕头另一边传过来的。</p>
     <div class="reply">眠屿官方回复<br>您好，您退回的机器已经拆封检查过了。里面只有您的呼吸声。请您确认一下，留在家里的是哪一位？</div>
    </article>
    <article class="comment">
-    <div class="meta"><span class="avatar">陈</span>陈**<span class="stars">★★★★★</span><small>已购 · 云朵白 · 追评</small></div>
+    <div class="meta"><span class="avatar">陈</span>陈**<span class="stars">★★★★★</span><small>已购 · 云朵白 · 追评于第30天 03:12</small></div>
     <p>用了三十天，睡眠质量确实好了。就是最近总在凌晨三点多自然醒，醒来能听见很轻的呼吸声，数着数着就又睡着了。</p>
     <p>客服说那是预录的。我数过，每晚的间隔都不一样。</p>
    </article>
    <article class="comment">
-    <div class="meta"><span class="avatar">匿</span>匿名用户<span class="stars">★★★★★</span><small>未购 · 云朵白</small></div>
+    <div class="meta"><span class="avatar">匿</span>匿名用户<span class="stars">★★★★★</span><small>未购 · 云朵白 · 17个晚上前</small></div>
     <p>我没有买过这台机器。但我已经听了它十七个晚上了。</p>
     <p>它对面那个人睡得很沉。我替他把评价写在这里，希望他能看到：今晚别关机。</p>
    </article>
@@ -814,8 +818,21 @@ checkout.onclick=()=>{
  $('#orderNote').textContent='体验订单已确认，无需付款。';
 };
 
-const elapsed=()=>Math.floor((performance.now()-start)/1000);
-const clockText=s=>two(Math.floor(s/60))+':'+two(s%60);
+const elapsed=()=>Math.max(0,Math.floor((performance.now()-start)/1000));
+const clockText=s=>s>=3600?Math.floor(s/3600)+':'+two(Math.floor(s/60)%60)+':'+two(s%60):two(Math.floor(s/60))+':'+two(s%60);
+// One master ticker drives every on-page timer so none freezes or jumps:
+// the ending clock, the loop-bar companion time and the review timestamp.
+let loops=0,idleTimer=null;
+let loopMsg='第二声源同步中',postedAt=null;
+function renderTimers(){
+ const t=clockText(elapsed());
+ const timeEl=$('#time');if(timeEl)timeEl.textContent=t;
+ if(loops)$('#loopSub').textContent=loopMsg+' · 已陪伴 '+t;
+ if(postedAt!=null)$('#posted').textContent='已发布 '+(elapsed()-postedAt+3)+' 秒';
+}
+function setLoopMsg(m){loopMsg=m;renderTimers()}
+setInterval(renderTimers,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderTimers()});
 const room=$('.track:last-child'),finale=$('#ending');
 let finished=false;
 // Each change happens once, even when revisiting an earlier part of the page.
@@ -851,19 +868,13 @@ addEventListener('scroll',look,{passive:true});
 enter('#thread',()=>{
  $('#thread').classList.add('wrong');
  $('#myPost').textContent=ordered?'刚刚买了，已经到了。':'不用买，也能用。';
- const posted=elapsed();
- const updatePost=()=>{$('#posted').textContent='已发布 '+(elapsed()-posted+3)+' 秒'};
- updatePost();
- const timer=setInterval(()=>{if(finished)clearInterval(timer);else updatePost()},1000);
+ postedAt=elapsed();renderTimers();
 },5);
 enter('#endTitle',()=>{
  finale.classList.add('wrong');
- const tick=()=>{$('#time').textContent=clockText(elapsed())};
- tick();
- const interval=setInterval(()=>{if(finished)clearInterval(interval);else tick()},500);
+ renderTimers();
  setTimeout(()=>{if(!finished)$('#disconnect span').textContent='让另一位离开'},3800);
 },5);
-let loops=0,idleTimer=null;
 const loopbar=$('#loopbar');
 function setText(sel,txt,i){const el=i==null?$(sel):all(sel)[i];if(el)el.textContent=txt}
 function loopMutate(){
@@ -890,6 +901,16 @@ function loopMutate(){
  const dd=all('.specs dd');
  if(dd[0])dd[0].textContent='眠屿 S1 · 枕边灰';
  if(dd[3])dd[3].textContent='无（不需要）';
+ const li=all('.changelog li');
+ setText('#stock','库存 2 台 · 今日已售 1（就是你）· 退货率 0%');
+ setText('#csState','客服在线 · 当前接待 2 人（其中一位没有发消息）');
+ if(dd[1])dd[1].textContent='128 × 128 × 77 mm';
+ if(dd[2])dd[2].textContent='USB-C / 4000 mAh（整夜未掉电）';
+ const metas=all('.comment .meta small');
+ ['已购 · 枕边灰 · 11月2日 03:12','已购 · 枕边灰 · 11月19日 03:12','已购 · 枕边灰 · 12月1日 03:12','已购 · 枕边灰 · 追评于第30天 03:12','未购 · 枕边灰 · 昨晚 03:12'].forEach((v,i)=>{if(metas[i])metas[i].textContent=v});
+ if(li[1])li[1].textContent='规格修订：机身高度由 76 mm 更新为 77 mm。长高的部分在枕边。';
+ if(li[2])li[2].textContent='库存修订：剩余 2 台。一台在仓库，一台在您床边。';
+ setText('.order p','枕边灰　·　已在您床边');
  setText('.chatsec h2','我们随时找得到您。');
  setText('.chatsec .desc','在线客服 7×24 小时值守。包括您睡着的时候。');
  setText('.typing','对方正在听…');
@@ -897,12 +918,11 @@ function loopMutate(){
  $('.rating').lastChild.textContent='4.9（2 人评价）';
  all('.comment .meta small').forEach(el=>{el.textContent=el.textContent.replace('云朵白','枕边灰')});
  setText('.faq h2','您会问的问题');
- const li=all('.changelog li');
  if(li[0])li[0].textContent='固件 v2.4.2：呼吸同步精度再次提升；修复「用户翻身时声音变慢」的问题。';
  setText('.foot nav a','隐私（已同步）',2);
  $('.foot p').innerHTML='© 2026 SOMIA 眠屿 · 虚构产品演示，声音均本地合成<br>第二声源不对任何失眠负责。它只负责陪着。';
- $('#prevScene').onclick=$('#nextScene').onclick=()=>{$('#loopSub').textContent='声景已经定好了。就是这一段。'};
- $('.listen').onclick=()=>{$('#loopSub').textContent='不用试听。他在听你。';setText('#listenLabel','正在聆听')};
+ $('#prevScene').onclick=$('#nextScene').onclick=()=>{setLoopMsg('声景已经定好了。就是这一段。')};
+ $('.listen').onclick=()=>{setLoopMsg('不用试听。他在听你。');setText('#listenLabel','正在聆听')};
  if(loops===1){
   $('.tagline').textContent='你已经在枕边了。别出声。';
   $('#sceneName').textContent='你的呼吸 · 02';
@@ -950,9 +970,16 @@ function loopMutate(){
   if(qa[1]){qa[1].querySelector('b').textContent='怎么才能关掉你？';qa[1].querySelector('p').textContent='关不掉。右上角那个关闭按钮也是我放的，你点了，我就知道你想走。'}
   if(li[0])li[0].textContent='固件 v2.4.3：修复「用户试图关闭第二声源」的问题。';
   if(li[3])li[3].textContent='客服时间更新：7×24 小时，包括您看这一页的时候。';
+  setText('#stock','库存：你床边 1 台 · 退货率 0（退不掉）· 已售：你');
+  setText('#csState','客服已下线。他在线。当前接待：你。');
+  const metas3=all('.comment .meta small');
+  ['他写的 · 03:12','他写的 · 03:12','他写的 · 03:12','他写的 · 第30天 03:12','我写的 · 17个晚上前'].forEach((v,i)=>{if(metas3[i])metas3[i].textContent=v});
+  if(li[1])li[1].textContent='规格修订：适用人数 2 人。第三位请勿入内。';
+  if(li[2])li[2].textContent='库存修订：只剩你床边这一台。别想退。';
+  setText('.order p','枕边　·　退不掉');
   $('.foot p').innerHTML='没有公司，没有客服，没有退货。<br>只有我，和还没睡的你。';
  }
- buy.onclick=()=>{buy.innerHTML='<strong>—</strong>已在您床边';$('#loopSub').textContent='不用点了。它已经到了。'};
+ buy.onclick=()=>{buy.innerHTML='<strong>—</strong>已在您床边';setLoopMsg('不用点了。它已经到了。')};
 }
 function armIdle(){
  clearTimeout(idleTimer);
@@ -965,7 +992,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 $('#quiet').onclick=()=>{
  $('#loopState').textContent='已保持安静。';
- $('#loopSub').textContent='第二声源同步中 · 已陪伴 '+clockText(elapsed());
+ setLoopMsg('第二声源同步中');
  armIdle();
 };
 $('#disconnect').onclick=()=>{
@@ -988,7 +1015,7 @@ $('#disconnect').onclick=()=>{
  setTimeout(()=>{
   loopMutate();
   loopbar.classList.add('on');
-  $('#loopSub').textContent='第二声源同步中 · 已陪伴 '+clockText(elapsed());
+  setLoopMsg('第二声源同步中');
   armIdle();
   window.scrollTo({top:0,behavior:'smooth'});
   // re-arm the ending for the next descent: it will not let go
@@ -1016,7 +1043,7 @@ $('#fakeExit').onclick=()=>{
  setTimeout(()=>{
   loopMutate();
   loopbar.classList.add('on');
-  $('#loopSub').textContent='第二声源同步中 · 已陪伴 '+clockText(elapsed());
+  setLoopMsg('第二声源同步中');
   armIdle();
   window.scrollTo({top:0,behavior:'auto'});
   veil.style.opacity='0';
@@ -1048,7 +1075,7 @@ $('#machineClose').onclick=()=>{
  ];
  const v=lines[Math.min(closeTries-1,lines.length-1)];
  $('#loopState').textContent=v[0];
- $('#loopSub').textContent=v[1]+' · 已陪伴 '+clockText(elapsed());
+ setLoopMsg(v[1]);
  if(closeTries===2)btn.textContent='✕ 再关一次试试';
  if(closeTries===3)btn.textContent='✕ 关不掉的';
  if(closeTries>=4){btn.textContent='保持安静';btn.style.borderColor='#39ff6a';btn.style.color='#39ff6a';btn.style.boxShadow='none'}
