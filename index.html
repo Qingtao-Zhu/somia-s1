@@ -166,6 +166,12 @@ dd{text-align:right}
 .changelog h3{margin:0 0 16px;font-size:15px;font-weight:600;color:#cdd7ea}
 .changelog li{line-height:2;font-size:14px;color:#9fb0c9}
 .changelog ul{margin:0;padding-left:18px}
+.loopbar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:min(92%,520px);display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #ffffff2a;border-radius:18px;background:#0a0d13e8;color:#c3c8d1;font-size:13px;backdrop-filter:blur(10px);transition:transform .8s ease}
+.loopbar.on{transform:translate(-50%,0)}
+.loopbar p{flex:1;min-width:0;line-height:1.5}
+.loopbar b{color:#e8e2da;font-weight:500}
+.loopbar button{flex:none;border:1px solid #88848a;border-radius:40px;padding:9px 18px;font-size:13px;color:#c3c8d1}
+.loopbar button:active{color:#f2c3bb;border-color:#af7e78}
 .foot{margin-top:64px;padding-top:26px;border-top:1px solid #ffffff1c;color:#6f7889;font-size:12px;line-height:2}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .foot p{overflow-wrap:anywhere}
@@ -509,6 +515,7 @@ dialog .buy:hover{background:#2e4770}
   </div>
  </section>
 </main>
+<div class="loopbar" id="loopbar" aria-live="polite"><p><b id="loopState">检测到您还在看</b><br><span id="loopSub">第二声源同步中</span></p><button id="quiet">保持安静</button></div>
 <dialog aria-labelledby="bagTitle">
  <div class="titlebar"><h2 id="bagTitle">购物袋</h2><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
  <div class="order"><svg viewBox="0 0 700 430"><use href="#speaker"/></svg><div><b>眠屿 S1 白噪音助眠机</b><p>云朵白　·　¥ 299</p></div></div>
@@ -807,29 +814,77 @@ enter('#endTitle',()=>{
  const interval=setInterval(()=>{if(finished)clearInterval(interval);else tick()},500);
  setTimeout(()=>{if(!finished)$('#disconnect span').textContent='让另一位离开'},3800);
 },5);
-$('#disconnect').onclick=()=>{
- finished=true;
- stopAudio();
- finale.classList.add('ended');
- $('#stopPanel').hidden=true;
- $('#live').textContent='第二声源已关闭';
- $('#endTitle').textContent='剩余 1 人';
- const line=$('#endingText');
- $('#after').hidden=false;
- line.textContent='第二声源在线时长　'+clockText(elapsed());
- setTimeout(()=>{line.style.opacity='0'},2200);
- setTimeout(()=>{
-  $('#live').textContent='第一声源留言';
-  line.innerHTML='你来之前，我就在这张床上了。<br>你才是第二个。';
-  line.style.opacity='1';
-  $('.reset').hidden=false;
-  document.title='眠屿 S1 · 剩余 1 人';
- },4300);
+let loops=0,idleTimer=null;
+const loopbar=$('#loopbar');
+function loopMutate(){
+ const buy=$('#purchase');
+ if(loops===1){
+  $('.tagline').textContent='你已经在枕边了。别出声。';
+  $('#sceneName').textContent='你的呼吸 · 02';
+  $('#listenLabel').textContent='正在聆听';
+  buy.innerHTML='<strong>¥ —</strong>已在您床边';
+  document.title='眠屿 S1 · 已在您床边';
+ }else if(loops===2){
+  $('.tagline').textContent='再安静一点。它听得见。';
+  $('#sceneName').textContent='你的呼吸 · 02 · 同步中';
+  buy.innerHTML='<strong>¥ 0</strong>无需购买';
+  const b=all('.benefit b');if(b[2])b[2].textContent='关机后继续聆听';
+  document.title='眠屿 S1 · 无需购买';
+ }else{
+  $('.tagline').textContent='晚安。';
+  buy.innerHTML='<strong>—</strong>保持安静';
+  document.title='眠屿 S1 · 保持安静';
+ }
+ buy.onclick=()=>{buy.innerHTML='<strong>—</strong>已在您床边';$('#loopSub').textContent='不用点了。它已经到了。'};
+}
+function armIdle(){
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>{if(loops)$('#loopState').textContent='您还在看。呼吸没有停。'},9000);
+}
+['scroll','touchstart','pointerdown'].forEach(ev=>addEventListener(ev,()=>{if(loops){$('#loopState').textContent='检测到您还在看';armIdle()}},{passive:true}));
+document.addEventListener('visibilitychange',()=>{
+ if(!loops)return;
+ document.title=document.hidden?'你还在吗？':'眠屿 S1 · 已在您床边';
+});
+$('#quiet').onclick=()=>{
+ $('#loopState').textContent='已保持安静。';
+ $('#loopSub').textContent='第二声源同步中 · 已陪伴 '+clockText(elapsed());
+ armIdle();
 };
-$('.reset').onclick=()=>{
- history.scrollRestoration='manual';
- history.replaceState(null,'',location.pathname);
- location.reload();
+$('#disconnect').onclick=()=>{
+ if(finished)return;
+ finished=true;loops++;
+ stopAudio();
+ const btn=$('#disconnect'),label=btn.querySelector('span');
+ btn.disabled=true;
+ $('#live').textContent='正在关闭第二声源…';
+ label.textContent='正在关闭…';
+ setTimeout(()=>{
+  $('#live').textContent='第二声源已关闭';
+  $('#endTitle').textContent='剩余 1 人';
+  $('#stopPanel').hidden=true;
+  const line=$('#endingText');
+  $('#after').hidden=false;
+  line.style.opacity='1';
+  line.innerHTML='你来之前，我就在这张床上了。<br>你才是第二个。';
+ },1600);
+ setTimeout(()=>{
+  loopMutate();
+  loopbar.classList.add('on');
+  $('#loopSub').textContent='第二声源同步中 · 已陪伴 '+clockText(elapsed());
+  armIdle();
+  window.scrollTo({top:0,behavior:'smooth'});
+  // re-arm the ending for the next descent: it will not let go
+  setTimeout(()=>{
+   finished=false;
+   $('#stopPanel').hidden=false;
+   $('#after').hidden=true;
+   btn.disabled=false;
+   $('#live').textContent='正在同步呼吸';
+   $('#endTitle').textContent=loops>=2?'你又回来了。':'你回来了。';
+   label.textContent='保持安静';
+  },2600);
+ },3400);
 };
 </script>
 </body>
