@@ -172,6 +172,20 @@ dd{text-align:right}
 .loopbar b{color:#e8e2da;font-weight:500}
 .loopbar button{flex:none;border:1px solid #88848a;border-radius:40px;padding:9px 18px;font-size:13px;color:#c3c8d1}
 .loopbar button:active{color:#f2c3bb;border-color:#af7e78}
+body.loop1 .scene canvas{filter:brightness(.84) saturate(.72) hue-rotate(-7deg)}
+body.loop1 .hero{background:#0d1a30}
+body.loop2 .scene canvas{filter:brightness(.6) saturate(.42) hue-rotate(-15deg)}
+body.loop2 .hero{background:#070d1a}
+body.loop2 .features{background:#ccd3e0}
+body.loop2 .library{background:#dde2ec}
+body.loop2 .desc{color:#3d4a63}
+body.loop2 .track{border-color:#b9c2d4}
+#fakeExit{display:block;margin:18px auto 0;border:1px solid #4a4f5a;border-radius:40px;padding:12px 34px;font-size:14px;color:#9aa1ad;background:#0b0e14}
+#fakeExit[hidden]{display:none}
+#exitVeil{position:fixed;inset:0;z-index:80;background:#000;color:#7d8590;display:grid;place-items:center;font-size:15px;letter-spacing:.2em;transition:opacity 1.2s ease}
+#exitVeil[hidden]{display:none}
+
+
 .foot{margin-top:64px;padding-top:26px;border-top:1px solid #ffffff1c;color:#6f7889;font-size:12px;line-height:2}
 .foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
 .foot p{overflow-wrap:anywhere}
@@ -503,6 +517,7 @@ dialog .buy:hover{background:#2e4770}
    <div id="stopPanel">
     <p class="status">已陪伴你 <span id="time">00:00</span>　·　第二声源越来越近</p>
     <button id="disconnect"><svg viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg><span>关闭第二声源</span></button>
+    <button id="fakeExit" hidden>退出页面</button>
    </div>
    <div id="after" hidden aria-live="polite">
     <p id="endingText"></p>
@@ -515,6 +530,7 @@ dialog .buy:hover{background:#2e4770}
   </div>
  </section>
 </main>
+<div id="exitVeil" hidden><p id="exitText">已退出</p></div>
 <div class="loopbar" id="loopbar" aria-live="polite"><p><b id="loopState">检测到您还在看</b><br><span id="loopSub">第二声源同步中</span></p><button id="quiet">保持安静</button></div>
 <dialog aria-labelledby="bagTitle">
  <div class="titlebar"><h2 id="bagTitle">购物袋</h2><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -816,24 +832,90 @@ enter('#endTitle',()=>{
 },5);
 let loops=0,idleTimer=null;
 const loopbar=$('#loopbar');
+function setText(sel,txt,i){const el=i==null?$(sel):all(sel)[i];if(el)el.textContent=txt}
 function loopMutate(){
  const buy=$('#purchase');
+ document.body.classList.add('loop'+Math.min(loops,2));
+ // shared first-loop mutations: the whole page has quietly shifted
+ setText('.brand small','SOMIA · 已同步');
+ setText('.nav a','枕边评价',3);
+ const badge=$('.bag b');badge.hidden=false;badge.textContent='2';
+ $('h1 strong').innerHTML='眠屿 <span>S1 · 02</span>';
+ $('h1').lastChild.textContent='双人助眠机';
+ $('.down').lastChild.textContent='他也在向下看';
+ setText('#current','02');setText('.count span','02');
+ const bb=all('.benefit b'),bp=all('.benefit p');
+ const ben1=[['25 段自然原声','多出来的那段在枕边'],['暖光小夜灯','三档柔光，他调过'],['关机后继续聆听','30 / 60 / 90 分钟后也是'],['整夜陪伴','无需插电，无需关机']];
+ ben1.forEach((v,i)=>{if(bb[i])bb[i].textContent=v[0];if(bp[i])bp[i].textContent=v[1]});
+ setText('.library .eyebrow','SOUND LIBRARY · 25');
+ setText('.library h2','闭上眼，他换个地方睡。');
+ setText('.library .desc','从海岸到松林，精选 24 段自然原声。轻轻盖住窗外的车流声，留下均匀的呼吸声——两个人的。');
+ setText('#promise','所有声音均预先录制。最后一段除外。');
+ const tr=all('.track b');
+ ['海浪轻声（变慢了）','松林晚风','窗边细雨','你的呼吸（同步中）'].forEach((v,i)=>{if(tr[i])tr[i].textContent=v});
+ setText('.specs h2','规格参数（已更新）');
+ const dd=all('.specs dd');
+ if(dd[0])dd[0].textContent='眠屿 S1 · 枕边灰';
+ if(dd[3])dd[3].textContent='无（不需要）';
+ setText('.chatsec h2','我们随时找得到您。');
+ setText('.chatsec .desc','在线客服 7×24 小时值守。包括您睡着的时候。');
+ setText('.typing','对方正在听…');
+ setText('.reviews h2','枕边评价');
+ $('.rating').lastChild.textContent='4.9（2 人评价）';
+ all('.comment .meta small').forEach(el=>{el.textContent=el.textContent.replace('云朵白','枕边灰')});
+ setText('.faq h2','您会问的问题');
+ const li=all('.changelog li');
+ if(li[0])li[0].textContent='固件 v2.4.2：呼吸同步精度再次提升；修复「用户翻身时声音变慢」的问题。';
+ setText('.foot nav a','隐私（已同步）',2);
+ $('.foot p').innerHTML='© 2026 SOMIA 眠屿 · 虚构产品演示，声音均本地合成<br>第二声源不对任何失眠负责。它只负责陪着。';
+ $('#prevScene').onclick=$('#nextScene').onclick=()=>{$('#loopSub').textContent='声景已经定好了。就是这一段。'};
+ $('.listen').onclick=()=>{$('#loopSub').textContent='不用试听。他在听你。';setText('#listenLabel','正在聆听')};
  if(loops===1){
   $('.tagline').textContent='你已经在枕边了。别出声。';
   $('#sceneName').textContent='你的呼吸 · 02';
   $('#listenLabel').textContent='正在聆听';
   buy.innerHTML='<strong>¥ —</strong>已在您床边';
   document.title='眠屿 S1 · 已在您床边';
- }else if(loops===2){
-  $('.tagline').textContent='再安静一点。它听得见。';
-  $('#sceneName').textContent='你的呼吸 · 02 · 同步中';
-  buy.innerHTML='<strong>¥ 0</strong>无需购买';
-  const b=all('.benefit b');if(b[2])b[2].textContent='关机后继续聆听';
-  document.title='眠屿 S1 · 无需购买';
  }else{
-  $('.tagline').textContent='晚安。';
-  buy.innerHTML='<strong>—</strong>保持安静';
-  document.title='眠屿 S1 · 保持安静';
+  // third viewing: product-page skin, everything addressed to the watcher
+  $('.brand').childNodes[1].textContent='他屿';
+  setText('.brand small','SOMIA · 已在枕边');
+  ['枕边概览','呼吸体验','他的参数','枕边评价'].forEach((v,i)=>setText('.nav a',v,i));
+  $('h1 strong').innerHTML='枕边 <span>02</span>';
+  $('h1').lastChild.textContent='第二声源';
+  $('.tagline').textContent=loops>=3?'晚安。':'再安静一点。它听得见。';
+  $('#sceneName').textContent='你的呼吸 · 02 · 同步中';
+  $('#listenLabel').textContent='正在聆听';
+  buy.innerHTML=loops>=3?'<strong>—</strong>保持安静':'<strong>¥ 0</strong>无需购买';
+  document.title=loops>=3?'眠屿 S1 · 保持安静':'眠屿 S1 · 无需购买';
+  $('.down').lastChild.textContent='往下，他等着';
+  const ben2=[['只剩 1 段呼吸','你的，实时同步'],['他调的夜灯','你睡着后他关'],['关机后继续聆听','直到你睡着，或者醒来'],['陪到天亮','你醒，他也醒']];
+  ben2.forEach((v,i)=>{if(bb[i])bb[i].textContent=v[0];if(bp[i])bp[i].textContent=v[1]});
+  setText('.library .eyebrow','SOUND LIBRARY · 只剩一段');
+  setText('.library h2','闭上眼，他还在。');
+  setText('.library .desc','你翻到这里的时候，海浪已经停了。剩下的这一段，你每晚都在听，只是今晚你知道了。');
+  setText('#promise','所有声音均预先录制。最后一段是你。');
+  ['你的呼吸（慢）','你的呼吸（跟上）','你的呼吸（等你）','你的呼吸（现在）'].forEach((v,i)=>{if(tr[i])tr[i].textContent=v});
+  setText('.specs h2','他的参数');
+  const spec2=['你床边那台','刚好放得下两个人','不需要电。他醒着。','不需要。他听得见。','1 路实时呼吸（你的）','继续聆听，直到你睡着','2 人（你和他）'];
+  spec2.forEach((v,i)=>{if(dd[i])dd[i].textContent=v});
+  setText('#timerName','关机后');
+  setText('.chatsec h2','我们找得到您。');
+  setText('.chatsec .desc','客服在线。他也在。平均响应时间 0 秒。');
+  setText('.typing','他正在听…');
+  $('.rating').lastChild.textContent='5.0（2 人评价）';
+  const cp=all('.comment p');
+  if(cp[0])cp[0].textContent='他睡得很沉。我数过他的呼吸，一下，又一下。夜灯开一档，刚好够我看清他的脸。';
+  setText('#myPost','你又回来了。');
+  const rp=all('.reply');
+  if(rp[1])rp[1].innerHTML='眠屿官方回复<br>请您稍等。他还在看这一页。别出声。';
+  setText('.faq h2','您不用问了');
+  const qa=all('.qa');
+  if(qa[0]){qa[0].querySelector('b').textContent='他怎么知道我睡着了？';qa[0].querySelector('p').textContent='他听得见。一直都听得见。您不需要做任何事，他会自己判断——就像现在。'}
+  if(qa[1]){qa[1].querySelector('b').textContent='关机之后呢？';qa[1].querySelector('p').textContent='关机只是机器的事。他不在机器里。'}
+  if(li[0])li[0].textContent='固件 v2.4.3：修复「用户试图关闭第二声源」的问题。';
+  if(li[3])li[3].textContent='客服时间更新：7×24 小时，包括您看这一页的时候。';
+  $('.foot p').innerHTML='© 2026 SOMIA 眠屿 · 你还在看<br>他不对任何失眠负责。他只陪你。';
  }
  buy.onclick=()=>{buy.innerHTML='<strong>—</strong>已在您床边';$('#loopSub').textContent='不用点了。它已经到了。'};
 }
@@ -883,8 +965,38 @@ $('#disconnect').onclick=()=>{
    $('#live').textContent='正在同步呼吸';
    $('#endTitle').textContent=loops>=2?'你又回来了。':'你回来了。';
    label.textContent='保持安静';
+   $('#fakeExit').hidden=loops!==1;
   },2600);
  },3400);
+};
+$('#fakeExit').onclick=()=>{
+ if(finished)return;
+ finished=true;loops++;
+ stopAudio();
+ const veil=$('#exitVeil');
+ veil.style.opacity='1';veil.hidden=false;
+ $('#exitText').textContent='已退出';
+ document.title='已退出';
+ setTimeout(()=>{$('#exitText').textContent='已退出。'},1400);
+ setTimeout(()=>{
+  loopMutate();
+  loopbar.classList.add('on');
+  $('#loopSub').textContent='第二声源同步中 · 已陪伴 '+clockText(elapsed());
+  armIdle();
+  window.scrollTo({top:0,behavior:'auto'});
+  veil.style.opacity='0';
+  setTimeout(()=>{veil.hidden=true},1300);
+  setTimeout(()=>{
+   finished=false;
+   $('#stopPanel').hidden=false;
+   $('#after').hidden=true;
+   const btn=$('#disconnect');btn.disabled=false;
+   $('#live').textContent='正在同步呼吸';
+   $('#endTitle').textContent='你又回来了。';
+   btn.querySelector('span').textContent='保持安静';
+   $('#fakeExit').hidden=true;
+  },2600);
+ },2600);
 };
 </script>
 </body>
