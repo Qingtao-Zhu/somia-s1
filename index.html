@@ -7,6 +7,7 @@
 <title>眠屿 S1 白噪音助眠机 | SOMIA 眠屿</title>
 <style>
 *{box-sizing:border-box}
+html,body{overflow-x:clip;max-width:100%}
 :root{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:#162037;background:#06080b;scroll-behavior:smooth;--mist:#c7d9ff}
 body,h1,h2,p,figure,dl,dd{margin:0}
 button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -127,12 +128,13 @@ dd{text-align:right}
 .thread .avatar{border:1px dashed #71717b;background:transparent}
 .thread .stars{color:#aab2bf}
 .ending{position:relative;text-align:center;color:#c3c8d1;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#05070a;padding:90px 0}
-.ending .wrap{position:relative;z-index:1}
+.ending .wrap{position:relative;z-index:1;width:min(92%,900px);min-width:0}
 .ending .eyebrow{justify-content:center;color:#ac9993}
 .ending .eyebrow:before{background:#ce7c6c;width:6px;height:6px;border-radius:50%;box-shadow:0 0 15px #c4584a}
 .ending h2{font-size:32px;font-weight:400}
-.echo{width:min(100%,500px);margin:45px auto}
-.echo .waveform{height:55px}
+.echo{width:min(100%,500px);margin:45px auto;min-width:0}
+.echo .waveform{height:55px;width:100%;min-width:0}
+.echo .waveform i{flex:1 1 2px;min-width:1px}
 .echo .waveform i{background:#99a4ac}
 .echo .waveform+i{display:block;height:1px;background:#42464c}
 .echo .waveform:last-child{transform:scaleY(-1);opacity:.7}
@@ -144,6 +146,29 @@ dd{text-align:right}
 .ended .echo .waveform:first-child i{height:1px;animation:none}
 .ended .echo .waveform:last-child{opacity:1}
 .reset{display:block;margin:48px auto 0;font-size:13px;color:#89898f;padding:8px}
+.chatsec{background:#101a29;color:#e7edf8}
+.chatbox{max-width:640px;margin:38px auto 0;display:grid;gap:14px}
+.msg{max-width:82%;padding:13px 17px;border-radius:18px;line-height:1.75;font-size:15px;overflow-wrap:anywhere}
+.msg small{display:block;margin-top:6px;font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+.msg.me{justify-self:end;background:#2c4a7c;color:#eef3ff;border-bottom-right-radius:5px}
+.msg.cs{justify-self:start;background:#1b2940;color:#cfdaee;border-bottom-left-radius:5px}
+.msg.sys{justify-self:center;background:none;color:#7d8aa3;font-size:12px;padding:2px 10px;text-align:center}
+.typing{justify-self:start;color:#8fa0bd;font-size:13px;padding:2px 6px}
+.typing i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#8fa0bd;margin-right:4px;animation:blink 1.6s infinite}
+.typing i:nth-child(2){animation-delay:.25s}.typing i:nth-child(3){animation-delay:.5s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.faq{background:#070b11;color:#dde4f0}
+.faq .narrow{max-width:820px}
+.qa{padding:26px 0;border-top:1px solid #afbad02c}
+.qa b{font-size:16px;font-weight:600;display:block;margin-bottom:10px}
+.qa p{line-height:1.95;font-size:15px;color:#b9c3d6}
+.changelog{margin-top:44px;border:1px solid #afbad02c;border-radius:12px;padding:24px 26px}
+.changelog h3{margin:0 0 16px;font-size:15px;font-weight:600;color:#cdd7ea}
+.changelog li{line-height:2;font-size:14px;color:#9fb0c9}
+.changelog ul{margin:0;padding-left:18px}
+.foot{margin-top:64px;padding-top:26px;border-top:1px solid #ffffff1c;color:#6f7889;font-size:12px;line-height:2}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot p{overflow-wrap:anywhere}
 dialog{border:0;border-radius:8px;width:min(440px,92%);padding:30px;color:#19253c;background:#f7f9fd}
 dialog::backdrop{background:#040e21a6;backdrop-filter:blur(6px)}
 dialog h2{font-size:23px}
@@ -196,6 +221,12 @@ dialog .buy:hover{background:#2e4770}
  dl{margin-top:20px}.titlebar{margin-bottom:22px}.rating{font-size:22px}.stars{font-size:12px}
  .comment{padding:26px 0}.comment p,.reply{margin:14px 0 0;font-size:15px}.meta{gap:10px;font-size:14px}.meta small{font-size:12px}
  .ending h2{font-size:27px}#endingText{font-size:20px}.order svg{width:73px}dialog{padding:23px}.order{font-size:14px}
+ .wrap{width:92%}.ending .wrap{width:92%}
+ .echo{width:100%;max-width:500px}.waveform{min-width:0}
+ .status{font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+ #disconnect{max-width:100%;padding:13px 20px}
+ .msg{max-width:88%;font-size:14px}.chatbox{margin-top:28px}
+ .changelog{padding:20px 18px}.foot{margin-top:48px}
 }
 @media(max-width:370px){
  .benefit{gap:7px}.benefit b{font-size:14px}.benefit div{width:96px}.benefit p{font-size:11px}
@@ -382,6 +413,27 @@ dialog .buy:hover{background:#2e4770}
    </div>
   </div>
  </section>
+ <section class="chatsec section">
+  <div class="wrap narrow">
+   <div class="eyebrow">CUSTOMER CARE</div>
+   <h2>有问题，随时找我们。</h2>
+   <p class="desc">在线客服 7×24 小时值守，平均响应时间 3 秒。</p>
+   <div class="chatbox">
+    <div class="msg sys">以下为用户与眠屿客服的真实对话记录（已脱敏）</div>
+    <div class="msg me">请问这款真的没有麦克风吗？参数里写的「无」，有点不放心。<small>23:47</small></div>
+    <div class="msg cs">您好，眠屿 S1 不搭载麦克风，不联网，所有声音均为本地预录，请您放心使用。<small>23:47</small></div>
+    <div class="msg me">那为什么我翻身的时候，海浪声会跟着变慢？<small>23:48</small></div>
+    <div class="msg cs">这是智能声场自适应功能，会根据环境安静程度自动调节节奏，属于正常现象。<small>23:48</small></div>
+    <div class="msg me">可是我没联网，它怎么知道我翻身了。<small>23:49</small></div>
+    <div class="msg cs">已为您记录。工程师会在您睡着后为您排查。<small>23:49</small></div>
+    <div class="msg sys">—— 03:12 ——</div>
+    <div class="msg cs">您醒了？需要继续播放吗？刚才那段呼吸，还差四分钟。<small>03:12</small></div>
+    <div class="msg me">我没有发消息。你怎么知道我醒了？<small>03:13</small></div>
+    <div class="msg cs">收到。已保持安静。<small>03:13</small></div>
+    <div class="typing" aria-hidden="true"><i></i><i></i><i></i>对方正在输入…</div>
+   </div>
+  </div>
+ </section>
  <section class="reviews section" id="reviews">
   <div class="wrap narrow">
    <div class="eyebrow">REVIEWS</div>
@@ -400,12 +452,41 @@ dialog .buy:hover{background:#2e4770}
     <p>一个人住，怎么把第二个人删掉？昨天把机器退了，今晚声音又来了。这次是从枕头另一边传过来的。</p>
     <div class="reply">眠屿官方回复<br>您好，您退回的机器已经拆封检查过了。里面只有您的呼吸声。请您确认一下，留在家里的是哪一位？</div>
    </article>
+   <article class="comment">
+    <div class="meta"><span class="avatar">陈</span>陈**<span class="stars">★★★★★</span><small>已购 · 云朵白 · 追评</small></div>
+    <p>用了三十天，睡眠质量确实好了。就是最近总在凌晨三点多自然醒，醒来能听见很轻的呼吸声，数着数着就又睡着了。</p>
+    <p>客服说那是预录的。我数过，每晚的间隔都不一样。</p>
+   </article>
+   <article class="comment">
+    <div class="meta"><span class="avatar">匿</span>匿名用户<span class="stars">★★★★★</span><small>未购 · 云朵白</small></div>
+    <p>我没有买过这台机器。但我已经听了它十七个晚上了。</p>
+    <p>它对面那个人睡得很沉。我替他把评价写在这里，希望他能看到：今晚别关机。</p>
+   </article>
    <article class="comment thread" id="thread">
     <div class="meta"><span class="avatar">我</span>我<span class="stars">★★★★★</span><small id="posted">刚刚发布</small></div>
     <p class="glitch" id="myPost">我还没有买。</p>
     <p>每次有人往下翻，我都能看清一点。现在能看清脸了。</p>
     <div class="reply">眠屿官方回复<br>请您稍等。对方还在读这条评价。</div>
    </article>
+  </div>
+ </section>
+ <section class="faq section">
+  <div class="wrap narrow">
+   <div class="eyebrow">FAQ</div>
+   <h2>常见问题</h2>
+   <div class="qa"><b>没有麦克风，它怎么知道我睡着了？</b><p>眠屿 S1 通过声音节奏的自适应算法判断使用状态，全程本地运行，不采集、不上传任何数据。您不需要做任何事，它会自己判断。</p></div>
+   <div class="qa"><b>定时关机后，为什么还有声音？</b><p>关机后进入「陪伴模式」，仅保留极低音量的呼吸声，帮助您维持深睡。如需完全关闭，请长按电源键，并保持安静，直到它确认您真的想关。</p></div>
+   <div class="qa"><b>可以两个人一起用吗？</b><p>可以。适用人数已更新为 2 人。两个人共用时，第二声源会自动同步其中一人的呼吸，另一人请勿模仿。</p></div>
+   <div class="qa"><b>退货后，声音还在怎么办？</b><p>退货仅退回硬件。已同步的呼吸声保留在原房间内，不随机器转移。如需清除，请联系客服，并说明您是哪一位。</p></div>
+   <div class="changelog">
+    <h3>产品信息更新记录</h3>
+    <ul>
+     <li>固件 v2.4.1：优化呼吸同步精度；修复「用户醒来后声音停止」的问题。</li>
+     <li>规格修订：内置声源由「24 段自然原声」更新为「24 段原声 ＋ 1 路实时呼吸」。</li>
+     <li>规格修订：适用人数由「1 人」更新为「1 人 ／ 当前 2 人」。</li>
+     <li>客服时间更新：在线客服由 9:00–21:00 调整为 7×24 小时，包括您睡着的时候。</li>
+    </ul>
+   </div>
   </div>
  </section>
  <section class="ending" id="ending">
@@ -421,6 +502,10 @@ dialog .buy:hover{background:#2e4770}
     <p id="endingText"></p>
     <button class="reset" hidden>重新开始</button>
    </div>
+   <footer class="foot">
+    <nav><a href="#specs">规格参数</a><a href="#reviews">用户评价</a><a href="#ending">隐私政策</a><a href="#ending">退货说明</a></nav>
+    <p>© 2026 SOMIA 眠屿 · 虚构产品演示，声音均本地合成<br>第二声源不对任何失眠负责</p>
+   </footer>
   </div>
  </section>
 </main>
