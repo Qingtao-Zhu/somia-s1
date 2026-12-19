@@ -166,6 +166,24 @@ dd{text-align:right}
 .changelog h3{margin:0 0 16px;font-size:15px;font-weight:600;color:#cdd7ea}
 .changelog li{line-height:2;font-size:14px;color:#9fb0c9}
 .changelog ul{margin:0;padding-left:18px}
+
+.quickbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center;max-width:520px}
+.qbtn{border:1px solid #ffffff59;border-radius:40px;padding:9px 16px;font-size:13px;color:#e8eefb;background:#0d1d36c9;backdrop-filter:blur(6px);transition:background .25s,color .25s}
+.qbtn:hover{background:#ffffff2b}
+.qbtn.on{background:#edf3ff;color:#101e38;font-weight:600}
+.qbtn .heart{color:#f2a7a0}
+.qvol{display:flex;align-items:center;gap:9px;font-size:13px;color:#c7d9ff;border:1px solid #ffffff59;border-radius:40px;padding:8px 16px;background:#0d1d36c9;backdrop-filter:blur(6px)}
+.qvol input{width:92px;accent-color:#cedfff}
+.qvol b{font-variant-numeric:tabular-nums;min-width:38px;text-align:right;font-weight:500}
+.qtimer{display:flex;gap:6px;align-items:center;font-size:13px;color:#e8eefb;text-shadow:0 1px 8px #000}
+.qtimer .qbtn{padding:8px 13px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:75;max-width:min(92%,480px);padding:11px 20px;border-radius:40px;background:#0a0d13e8;border:1px solid #ffffff2a;color:#e8e2da;font-size:13.5px;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+body.loop3 .qbtn,body.loop3 .qvol{border-color:#39ff6a;color:#39ff6a;background:#000}
+body.loop3 .qbtn.on{background:#39ff6a;color:#000}
+body.loop3 .qvol input{accent-color:#39ff6a}
+body.loop3 #toast{background:#000;border-color:#ff3b30;color:#ff5147;font-family:ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:740px){.quickbar{gap:8px}.qvol input{width:72px}}
 .stock{margin:14px 2px 0;font-size:13px;color:#9ca8bd;letter-spacing:.02em}
 body.loop3 .stock{color:#39ff6a}
 .loopbar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:min(92%,520px);display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #ffffff2a;border-radius:18px;background:#0a0d13e8;color:#c3c8d1;font-size:13px;backdrop-filter:blur(10px);transition:transform .8s ease}
@@ -408,6 +426,13 @@ dialog .buy:hover{background:#2e4770}
      <button class="listen" data-sound="0"><span class="circle playback"><svg viewBox="0 0 24 24"><use href="#play"/></svg><svg viewBox="0 0 24 24"><use href="#pause"/></svg></span><span id="listenLabel">试听音效</span></button>
     </div>
     <p class="stock" id="stock">现货 · 库存 128 台 · 今日已售 37 · 退货率 0.4%</p>
+   <div class="quickbar">
+    <button class="qbtn" id="favBtn"><span class="heart">♡</span> <span id="favLabel">收藏</span></button>
+    <button class="qbtn" id="shareBtn">分享</button>
+    <button class="qbtn" id="addCartBtn">加入购物车</button>
+    <label class="qvol">音量<input type="range" id="volRange" min="0" max="100" value="70" aria-label="音量"><b id="volLabel">70%</b></label>
+    <div class="qtimer" role="group" aria-label="定时关机"><span>定时</span><button class="qbtn timerBtn" data-min="30">30分</button><button class="qbtn timerBtn" data-min="60">60分</button><button class="qbtn timerBtn" data-min="90">90分</button></div>
+   </div>
    </div>
    <svg class="device" id="unit" viewBox="0 0 700 430" role="img" aria-label="暖白色眠屿 S1，环形柔光灯带和编织布面音箱"><use href="#speaker"/></svg>
    <div class="herofoot flex">
@@ -568,6 +593,7 @@ dialog .buy:hover{background:#2e4770}
 </main>
 <button id="machineClose" hidden>✕ 关闭</button>
 <div id="exitVeil" hidden><p id="exitText">已退出</p></div>
+<div id="toast" aria-live="polite"></div>
 <div class="loopbar" id="loopbar" aria-live="polite"><p><b id="loopState">检测到您还在看</b><br><span id="loopSub">第二声源同步中</span></p><button id="quiet">保持安静</button></div>
 <dialog aria-labelledby="bagTitle">
  <div class="titlebar"><h2 id="bagTitle">购物袋</h2><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -725,7 +751,7 @@ all('.waveform').forEach((wave,index)=>{
   wave.append(bar);
  }
 });
-let audio,active=-1,voice=null;
+let audio,active=-1,voice=null,vol=.7;
 function renderPlayback(){
  all('[data-sound]').forEach(btn=>{
   const playing=Number(btn.dataset.sound)===active;
@@ -768,8 +794,8 @@ function preview(id){
  const node=audio.createBufferSource(),gain=audio.createGain(),t=audio.currentTime;
  node.buffer=buffer;node.connect(gain);gain.connect(audio.destination);
  gain.gain.setValueAtTime(0,t);
- gain.gain.linearRampToValueAtTime(.38,t+.8);
- gain.gain.setValueAtTime(.38,t+duration-1);
+ gain.gain.linearRampToValueAtTime(.54*vol,t+.8);
+ gain.gain.setValueAtTime(.54*vol,t+duration-1);
  gain.gain.linearRampToValueAtTime(0,t+duration);
  node.onended=()=>{
   if(voice?.node===node){voice=null;active=-1;renderPlayback()}
@@ -817,6 +843,58 @@ checkout.onclick=()=>{
  ordered=true;updateBag(0);
  $('#orderNote').textContent='体验订单已确认，无需付款。';
 };
+
+
+// Quick actions: normal shop buttons on the first viewing; taken over later.
+let toastTimer=null,faved=false,timerMin=0;
+function toast(msg){
+ const el=$('#toast');el.textContent=msg;el.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+$('#favBtn').onclick=()=>{
+ if(loops>=2){toast('收藏无效。你已经被收藏了。');return}
+ faved=!faved;
+ $('#favBtn').classList.toggle('on',faved);
+ $('#favBtn .heart').textContent=faved?'♥':'♡';
+ $('#favLabel').textContent=faved?(loops===1?'已收藏 · 2 人':'已收藏'):'收藏';
+ toast(faved?(loops===1?'已收藏。他也收藏了你。':'已收藏，降价时会提醒你。'):(loops===1?'取消不了。他那边还留着。':'已取消收藏。'));
+ if(loops===1&&!faved){faved=true;$('#favBtn').classList.add('on');$('#favBtn .heart').textContent='♥';$('#favLabel').textContent='已收藏 · 2 人'}
+};
+$('#shareBtn').onclick=async()=>{
+ if(loops>=2){toast('分享失败。收件人就在你旁边。');return}
+ if(loops===1){toast('链接已发送给第二位。他说他早就有了。');return}
+ try{await navigator.clipboard.writeText(location.href);toast('链接已复制，分享给想睡个好觉的人吧。')}
+ catch(e){toast('复制失败，可以直接把地址栏发给朋友。')}
+};
+$('#addCartBtn').onclick=()=>{
+ if(loops>=2){toast('无需加入。已经在你床边了。');return}
+ if(loops===1){updateBag(2);toast('已加入购物车。数量已自动修正为 2。');return}
+ updateBag(qty+1);toast('已加入购物车，购物袋里有 '+qty+' 台。');
+};
+$('#volRange').addEventListener('input',e=>{
+ const v=Number(e.target.value);
+ if(loops>=2){
+  e.target.value=100;vol=1;$('#volLabel').textContent='他定';
+  toast('音量由他控制。你听得见就行。');return;
+ }
+ if(loops===1){
+  vol=.7;e.target.value=70;$('#volLabel').textContent='锁定';
+  toast('音量已锁定在呼吸声大小。');return;
+ }
+ vol=v/100;$('#volLabel').textContent=v+'%';
+ if(voice&&audio)voice.gain.gain.setTargetAtTime(.54*vol,audio.currentTime,.05);
+});
+all('.timerBtn').forEach(btn=>btn.onclick=()=>{
+ if(loops>=2){toast('没有定时。只有陪伴。');return}
+ if(loops===1){
+  all('.timerBtn').forEach(b=>{b.classList.remove('on');b.textContent='∞'});
+  toast('定时已取消。关机后继续聆听。');return;
+ }
+ const m=Number(btn.dataset.min);
+ timerMin=timerMin===m?0:m;
+ all('.timerBtn').forEach(b=>b.classList.toggle('on',Number(b.dataset.min)===timerMin));
+ toast(timerMin?'已设定 '+timerMin+' 分钟后关机，晚安。':'定时已取消。');
+});
 
 const elapsed=()=>Math.max(0,Math.floor((performance.now()-start)/1000));
 const clockText=s=>s>=3600?Math.floor(s/3600)+':'+two(Math.floor(s/60)%60)+':'+two(s%60):two(Math.floor(s/60))+':'+two(s%60);
@@ -923,6 +1001,17 @@ function loopMutate(){
  $('.foot p').innerHTML='© 2026 SOMIA 眠屿 · 虚构产品演示，声音均本地合成<br>第二声源不对任何失眠负责。它只负责陪着。';
  $('#prevScene').onclick=$('#nextScene').onclick=()=>{setLoopMsg('声景已经定好了。就是这一段。')};
  $('.listen').onclick=()=>{setLoopMsg('不用试听。他在听你。');setText('#listenLabel','正在聆听')};
+ all('.track').forEach(row=>row.onclick=()=>{
+  if(loops>=2){toast('不用选。从头到尾都是你的呼吸。');preview(3)}
+  else{toast('这一段他替你选好了。');preview(3)}
+ });
+ $('#more').onclick=()=>{updateBag(2);toast(loops>=2?'数量固定：2 人。':'数量已自动修正为 2。')};
+ $('#less').onclick=()=>toast(loops>=2?'不能减少。你走不了，他也不走。':'不能减少。第二位也要睡。');
+ checkout.onclick=()=>toast(loops>=2?'无需购买。你已经是他的了。':'不用点了。它已经到了。');
+ if(loops>=2){$('#volRange').value=100;$('#volLabel').textContent='他定';all('.timerBtn').forEach(b=>{b.classList.remove('on');b.textContent='∞'})}
+ else{$('#volLabel').textContent='锁定';all('.timerBtn').forEach(b=>b.textContent='∞')}
+ if(faved)$('#favLabel').textContent=loops>=2?'已被收藏':'已收藏 · 2 人';
+ setText('#addCartBtn',loops>=2?'已在床边':'加入购物车 · 2 台');
  if(loops===1){
   $('.tagline').textContent='你已经在枕边了。别出声。';
   $('#sceneName').textContent='你的呼吸 · 02';
